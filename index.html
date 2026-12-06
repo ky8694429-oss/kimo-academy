@@ -7,29 +7,32 @@
     <link rel="icon" href="https://raw.githubusercontent.com/ky8694429-oss/kimo-academy/main/logo.png" type="image/png">
     <meta property="og:image" content="https://raw.githubusercontent.com/ky8694429-oss/kimo-academy/main/logo.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <style>
         :root {
-            --bg-main: #060911;
-            --bg-card: #0d1320;
-            --bg-soft: #131c2e;
+            --bg-main: #050811;
+            --bg-card: #0c1220;
+            --bg-soft: #121b2e;
+            --bg-chat: #080d18;
             --accent: #f59e0b;
             --accent-soft: rgba(245, 158, 11, 0.14);
             --cyan: #0ea5e9;
             --green: #10b981;
             --danger: #ef4444;
             --gold: #fbbf24;
-            --text: #f1f5f9;
+            --text: #f8fafc;
             --muted: #94a3b8;
-            --border: rgba(148, 163, 184, 0.16);
+            --border: rgba(148, 163, 184, 0.15);
+            --shadow-pro: 0 12px 32px rgba(0, 0, 0, 0.42);
         }
 
         body.light-mode {
-            --bg-main: #f5f7fb;
+            --bg-main: #f4f7fb;
             --bg-card: #ffffff;
             --bg-soft: #eef2f8;
+            --bg-chat: #e8eef6;
             --accent: #d97706;
             --accent-soft: rgba(217, 119, 6, 0.12);
             --cyan: #0284c7;
@@ -39,6 +42,7 @@
             --text: #0f172a;
             --muted: #475569;
             --border: rgba(15, 23, 42, 0.12);
+            --shadow-pro: 0 10px 26px rgba(15, 23, 42, 0.08);
         }
 
         * {
@@ -56,19 +60,20 @@
             min-height: 100vh;
             overflow-x: hidden;
             font-variant-numeric: tabular-nums;
+            transition: background 0.25s ease, color 0.25s ease;
         }
 
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 99px; }
 
-        /* لوجو كريم بحروف رفيعة ونزول متتابع خفيف بدون أي ثقل */
+        /* لوجو كيمو الراقي */
         .kimo-brand-wrap {
             display: inline-flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 10px 14px;
+            padding: 12px 14px;
             user-select: none;
         }
 
@@ -87,23 +92,23 @@
         .kimo-letter {
             display: inline-block;
             opacity: 0;
-            transform: translateY(-18px);
-            animation: letterAssemble 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            transform: translateY(-16px);
+            animation: letterAssemble 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
-        .kimo-letter:nth-child(1) { animation-delay: 0.06s; }
-        .kimo-letter:nth-child(2) { animation-delay: 0.13s; }
-        .kimo-letter:nth-child(3) { animation-delay: 0.20s; }
-        .kimo-letter:nth-child(4) { animation-delay: 0.27s; color: var(--accent); font-weight: 500; }
-        .kimo-letter:nth-child(5) { animation-delay: 0.34s; color: var(--accent); font-weight: 500; }
-        .kimo-letter:nth-child(6) { animation-delay: 0.41s; color: var(--accent); font-weight: 500; }
+        .kimo-letter:nth-child(1) { animation-delay: 0.05s; }
+        .kimo-letter:nth-child(2) { animation-delay: 0.11s; }
+        .kimo-letter:nth-child(3) { animation-delay: 0.17s; }
+        .kimo-letter:nth-child(4) { animation-delay: 0.23s; color: var(--accent); font-weight: 600; }
+        .kimo-letter:nth-child(5) { animation-delay: 0.29s; color: var(--accent); font-weight: 600; }
+        .kimo-letter:nth-child(6) { animation-delay: 0.35s; color: var(--accent); font-weight: 600; }
 
         .kimo-crown-mini {
             font-size: 13px;
             color: var(--gold);
             transform: translateY(-12px);
             opacity: 0;
-            animation: crownSettle 0.7s ease 0.45s forwards;
+            animation: crownSettle 0.65s ease 0.4s forwards;
             margin-left: 2px;
         }
 
@@ -111,41 +116,42 @@
             font-size: 10px;
             letter-spacing: 3.5px;
             color: var(--muted);
-            font-weight: 600;
+            font-weight: 700;
             margin-top: 4px;
         }
 
         @keyframes letterAssemble {
-            0% { opacity: 0; transform: translateY(-18px); }
+            0% { opacity: 0; transform: translateY(-16px); }
             100% { opacity: 1; transform: translateY(0); }
         }
 
         @keyframes crownSettle {
-            0% { opacity: 0; transform: translateY(-18px) scale(0.8); }
+            0% { opacity: 0; transform: translateY(-16px) scale(0.85); }
             100% { opacity: 1; transform: translateY(-10px) scale(1); }
         }
 
-        /* إشعار مخصص بتصميم المنصة */
+        /* إشعار منبثق تفاعلي قابل للنقر */
         .platform-toast {
             position: fixed;
-            top: 72px;
+            top: 70px;
             left: 50%;
-            transform: translate(-50%, -16px);
+            transform: translate(-50%, -18px);
             background: var(--bg-card);
             border: 1px solid var(--accent);
             color: var(--text);
-            padding: 10px 18px;
-            border-radius: 14px;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+            padding: 11px 18px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-pro);
             z-index: 30000;
             display: none;
             align-items: center;
             gap: 10px;
             max-width: 92vw;
             font-size: 13px;
-            font-weight: 600;
+            font-weight: 700;
+            cursor: pointer;
             opacity: 0;
-            transition: opacity 0.25s ease, transform 0.25s ease;
+            transition: opacity 0.22s ease, transform 0.22s ease;
         }
 
         .platform-toast.show {
@@ -160,14 +166,19 @@
             top: 0;
             left: 0;
             right: 0;
-            height: 58px;
-            background: var(--bg-card);
+            height: 60px;
+            background: rgba(12, 18, 32, 0.92);
+            backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border);
             display: none;
             align-items: center;
             justify-content: space-between;
-            padding: 0 14px;
+            padding: 0 16px;
             z-index: 900;
+        }
+
+        body.light-mode .top-header {
+            background: rgba(255, 255, 255, 0.92);
         }
 
         .header-group {
@@ -181,32 +192,37 @@
             border: 1px solid var(--border);
             color: var(--text);
             height: 36px;
-            padding: 0 11px;
-            border-radius: 10px;
+            padding: 0 12px;
+            border-radius: 11px;
             font-family: 'Cairo', sans-serif;
             font-size: 12.5px;
-            font-weight: 600;
+            font-weight: 700;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             gap: 6px;
             position: relative;
+            transition: all 0.2s ease;
         }
 
-        .pill-btn:hover { border-color: var(--accent); color: var(--accent); }
+        .pill-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-1px);
+        }
 
         .notif-dot {
             background: var(--danger);
             color: #fff;
             font-size: 10px;
-            font-weight: 700;
+            font-weight: 800;
             padding: 1px 6px;
             border-radius: 99px;
         }
 
         /* القائمة الجانبية */
         aside {
-            width: 255px;
+            width: 260px;
             position: fixed;
             top: 0;
             right: 0;
@@ -220,8 +236,6 @@
             transition: transform 0.25s ease;
         }
 
-        aside.collapsed { transform: translateX(100%); }
-
         .nav-link {
             padding: 12px 18px;
             display: flex;
@@ -230,8 +244,9 @@
             color: var(--muted);
             cursor: pointer;
             font-size: 14px;
-            font-weight: 600;
+            font-weight: 700;
             border-right: 3px solid transparent;
+            transition: all 0.18s ease;
         }
 
         .nav-link span:first-child {
@@ -248,14 +263,12 @@
 
         main {
             display: none;
-            padding: 74px 20px 115px;
-            margin-right: 255px;
+            padding: 76px 22px 118px;
+            margin-right: 260px;
             transition: margin-right 0.25s ease;
         }
 
-        main.expanded { margin-right: 0; }
-
-        .page { display: none; animation: softFade 0.25s ease; }
+        .page { display: none; animation: softFade 0.22s ease; }
         .page.active { display: block; }
 
         @keyframes softFade {
@@ -264,8 +277,8 @@
         }
 
         .section-title {
-            font-size: 17px;
-            font-weight: 700;
+            font-size: 17.5px;
+            font-weight: 800;
             margin: 18px 0 12px;
             display: flex;
             align-items: center;
@@ -275,20 +288,21 @@
         .card {
             background: var(--bg-card);
             border: 1px solid var(--border);
-            border-radius: 14px;
+            border-radius: 16px;
             padding: 16px;
             margin-bottom: 14px;
+            box-shadow: var(--shadow-pro);
         }
 
         .cards-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
             gap: 14px;
         }
 
         .subject-box {
-            height: 128px;
-            border-radius: 14px;
+            height: 132px;
+            border-radius: 16px;
             background-size: cover;
             background-position: center;
             position: relative;
@@ -298,13 +312,19 @@
             justify-content: center;
             cursor: pointer;
             border: 1px solid var(--border);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .subject-box:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent);
         }
 
         .subject-box::before {
             content: "";
             position: absolute;
             inset: 0;
-            background: rgba(6, 9, 17, 0.58);
+            background: linear-gradient(180deg, rgba(5, 8, 17, 0.45), rgba(5, 8, 17, 0.78));
         }
 
         .subject-box h4 {
@@ -313,13 +333,13 @@
             margin: 0;
             color: #fff;
             font-size: 17px;
-            font-weight: 700;
+            font-weight: 800;
         }
 
         .thumb-box {
             width: 100%;
-            height: 125px;
-            border-radius: 10px;
+            height: 130px;
+            border-radius: 12px;
             background-size: cover;
             background-position: center;
             margin-bottom: 10px;
@@ -328,40 +348,44 @@
 
         input, select, textarea {
             width: 100%;
-            padding: 10px 12px;
-            border-radius: 10px;
+            padding: 10px 13px;
+            border-radius: 11px;
             border: 1px solid var(--border);
             background: var(--bg-soft);
             color: var(--text);
             font-family: 'Cairo', sans-serif;
             font-size: 13.5px;
+            font-weight: 600;
             outline: none;
+            transition: border-color 0.2s ease;
         }
 
         input:focus, select:focus, textarea:focus { border-color: var(--accent); }
 
         .btn {
-            background: var(--accent);
+            background: linear-gradient(135deg, var(--accent), #ea8c05);
             color: #090d16;
             border: none;
-            border-radius: 10px;
-            padding: 9px 14px;
+            border-radius: 11px;
+            padding: 9px 15px;
             font-family: 'Cairo', sans-serif;
             font-size: 13px;
-            font-weight: 700;
+            font-weight: 800;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 6px;
+            transition: transform 0.16s ease, filter 0.16s ease;
         }
 
-        .btn:hover { filter: brightness(1.05); }
+        .btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+        .btn:active { transform: scale(0.98); }
         .btn-full { width: 100%; }
         .btn-soft { background: var(--bg-soft); color: var(--text); border: 1px solid var(--border); }
-        .btn-green { background: var(--green); color: #fff; }
-        .btn-danger { background: var(--danger); color: #fff; }
-        .btn-cyan { background: var(--cyan); color: #05111a; }
+        .btn-green { background: linear-gradient(135deg, var(--green), #059669); color: #fff; }
+        .btn-danger { background: linear-gradient(135deg, var(--danger), #dc2626); color: #fff; }
+        .btn-cyan { background: linear-gradient(135deg, var(--cyan), #0284c7); color: #05111a; }
 
         .verified-tick {
             display: inline-flex;
@@ -378,8 +402,8 @@
         }
 
         .avatar-ring {
-            width: 66px;
-            height: 66px;
+            width: 68px;
+            height: 68px;
             border-radius: 50%;
             border: 2px solid var(--accent);
             background: var(--bg-soft);
@@ -398,11 +422,12 @@
         .wa-chat-shell {
             background: var(--bg-card);
             border: 1px solid var(--border);
-            border-radius: 16px;
+            border-radius: 18px;
             padding: 12px;
             display: flex;
             flex-direction: column;
-            height: 540px;
+            height: 560px;
+            box-shadow: var(--shadow-pro);
         }
 
         .wa-chat-top {
@@ -422,9 +447,9 @@
             display: flex;
             flex-direction: column;
             gap: 10px;
-            padding: 8px;
-            border-radius: 12px;
-            background: var(--bg-soft);
+            padding: 10px;
+            border-radius: 14px;
+            background: var(--bg-chat);
             margin-bottom: 8px;
         }
 
@@ -432,7 +457,7 @@
             display: flex;
             align-items: flex-start;
             gap: 8px;
-            max-width: 92%;
+            max-width: 90%;
         }
 
         .wa-row.out {
@@ -441,10 +466,10 @@
         }
 
         .wa-pic {
-            width: 34px;
-            height: 34px;
+            width: 35px;
+            height: 35px;
             border-radius: 50%;
-            background: var(--bg-card);
+            background: var(--bg-soft);
             border: 1px solid var(--border);
             display: flex;
             align-items: center;
@@ -461,16 +486,16 @@
         .wa-bubble {
             background: var(--bg-card);
             border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 8px 11px;
+            border-radius: 14px;
+            padding: 8px 12px;
             font-size: 13.5px;
-            line-height: 1.5;
+            line-height: 1.55;
             word-break: break-word;
-            min-width: 120px;
+            min-width: 140px;
         }
 
         .wa-row.out .wa-bubble {
-            background: rgba(245, 158, 11, 0.13);
+            background: rgba(245, 158, 11, 0.14);
             border-color: rgba(245, 158, 11, 0.45);
         }
 
@@ -478,10 +503,10 @@
             background: var(--bg-soft);
             border-right: 3px solid var(--cyan);
             padding: 4px 8px;
-            border-radius: 6px;
+            border-radius: 7px;
             font-size: 11.5px;
             color: var(--muted);
-            margin-bottom: 5px;
+            margin-bottom: 6px;
         }
 
         .wa-meta {
@@ -490,7 +515,7 @@
             justify-content: space-between;
             gap: 8px;
             font-size: 11.5px;
-            margin-bottom: 3px;
+            margin-bottom: 4px;
         }
 
         .wa-actions {
@@ -498,7 +523,9 @@
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            margin-top: 6px;
+            margin-top: 7px;
+            padding-top: 5px;
+            border-top: 1px dashed var(--border);
             font-size: 11px;
             color: var(--muted);
             flex-wrap: wrap;
@@ -506,17 +533,25 @@
 
         .wa-react-pills {
             display: inline-flex;
+            align-items: center;
             gap: 4px;
+            flex-wrap: wrap;
         }
 
         .wa-react-pills button {
             background: var(--bg-soft);
             border: 1px solid var(--border);
             border-radius: 99px;
-            padding: 1px 6px;
+            padding: 1px 7px;
             font-size: 11.5px;
             cursor: pointer;
             color: var(--text);
+            transition: transform 0.14s ease;
+        }
+
+        .wa-react-pills button:hover {
+            transform: scale(1.12);
+            border-color: var(--accent);
         }
 
         .wa-reply-strip {
@@ -526,7 +561,7 @@
             background: var(--bg-soft);
             border-right: 3px solid var(--accent);
             padding: 6px 10px;
-            border-radius: 8px;
+            border-radius: 9px;
             margin-bottom: 8px;
             font-size: 12px;
         }
@@ -543,7 +578,7 @@
             min-width: 140px;
         }
 
-        /* مشغل الفيديو داخل المنصة مع تكبير وتصغير */
+        /* مشغل الفيديو داخل المنصة */
         .player-backdrop {
             display: none;
             position: fixed;
@@ -633,7 +668,7 @@
             color: var(--muted);
             font-family: 'Cairo', sans-serif;
             font-size: 11px;
-            font-weight: 600;
+            font-weight: 700;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -658,6 +693,7 @@
             text-align: center;
             padding: 8px;
             font-size: 11.5px;
+            font-weight: 600;
             color: var(--muted);
             z-index: 900;
         }
@@ -670,7 +706,7 @@
 
         @media (max-width: 768px) {
             aside { display: none !important; }
-            main { margin-right: 0 !important; padding: 70px 14px 120px; }
+            main { margin-right: 0 !important; padding: 72px 14px 122px; }
             .mobile-bar.show { display: flex; }
             .wa-support-float.show, .ai-mentor-float.show { display: flex; }
         }
@@ -678,7 +714,8 @@
 </head>
 <body>
 
-    <div id="platform-toast" class="platform-toast">
+    <!-- إشعار منبثق قابل للنقر للانتقال للمصدر -->
+    <div id="platform-toast" class="platform-toast" onclick="handleToastClick()">
         <i class="fas fa-bell" style="color:var(--accent);"></i>
         <span id="platform-toast-msg"></span>
     </div>
@@ -686,7 +723,7 @@
     <!-- الشريط العلوي -->
     <header id="top-header" class="top-header">
         <div class="header-group">
-            <strong style="font-size:15px; color:var(--accent);">كيمو أكاديمي</strong>
+            <strong style="font-size:15px; font-weight:800; color:var(--accent);">كيمو أكاديمي</strong>
             <span id="admin-students-counter" style="display:none; font-size:11.5px; color:var(--cyan);" class="en-num"></span>
         </div>
         <div class="header-group">
@@ -723,7 +760,7 @@
 
         <div id="admin-menu-block" style="display:none; border-top:1px solid var(--border); margin-top:8px; padding-top:8px;">
             <div class="nav-link" style="color:var(--green);" data-tab="p-students" onclick="goTab('p-students')"><span><i class="fas fa-users"></i> الطلاب والنتائج</span></div>
-            <div class="nav-link" style="color:var(--green);" data-tab="p-admin" onclick="goTab('p-admin')"><span><i class="fas fa-sliders-h"></i> الإدارة والرفع</span></div>
+            <div class="nav-link" style="color:var(--green);" data-tab="p-admin" onclick="goTab('p-admin')"><span><i class="fas fa-cloud-upload-alt"></i> سيستم الرفع والإدارة</span></div>
         </div>
     </aside>
 
@@ -760,7 +797,7 @@
                 <div class="kimo-sub-tag">ACADEMY 2026</div>
             </div>
 
-            <h3 id="auth-heading" style="margin:8px 0 16px; color:var(--accent); font-size:17px;">تسجيل الدخول</h3>
+            <h3 id="auth-heading" style="margin:8px 0 16px; color:var(--accent); font-size:17px; font-weight:800;">تسجيل الدخول</h3>
 
             <div id="step-phone">
                 <input type="tel" id="login-phone" class="en-num" placeholder="رقم الموبايل (01xxxxxxxxx)" style="margin-bottom:12px; text-align:right;">
@@ -768,10 +805,10 @@
             </div>
 
             <div id="step-password" style="display:none;">
-                <p id="greet-user-text" style="margin:0 0 10px; font-size:13.5px;"></p>
+                <p id="greet-user-text" style="margin:0 0 10px; font-size:13.5px; font-weight:700;"></p>
                 <input type="password" id="login-pass" placeholder="كلمة المرور" style="margin-bottom:12px;">
                 <button class="btn btn-full" onclick="verifyAccountPass()">دخول</button>
-                <div style="display:flex; justify-content:space-between; margin-top:12px; font-size:12px;">
+                <div style="display:flex; justify-content:space-between; margin-top:12px; font-size:12px; font-weight:700;">
                     <span style="color:var(--accent); cursor:pointer;" onclick="openRecoverPass()">نسيت كلمة المرور؟</span>
                     <span style="color:var(--muted); cursor:pointer;" onclick="backToPhoneStep()">تغيير الرقم</span>
                 </div>
@@ -807,7 +844,7 @@
             </div>
 
             <div id="step-recover" style="display:none;">
-                <p id="recover-q-label" style="color:var(--gold); font-size:13.5px; margin-bottom:10px;"></p>
+                <p id="recover-q-label" style="color:var(--gold); font-size:13.5px; margin-bottom:10px; font-weight:700;"></p>
                 <input type="text" id="recover-a-input" placeholder="اكتب الإجابة" style="margin-bottom:12px;">
                 <button class="btn btn-full" onclick="checkRecoverAnswer()">استعادة كلمة المرور</button>
                 <p style="margin-top:10px; font-size:12px; color:var(--muted); cursor:pointer;" onclick="backToPhoneStep()">رجوع</p>
@@ -821,10 +858,11 @@
         <div id="p-home" class="page active">
             <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
                 <div>
-                    <h2 style="margin:0; font-size:20px; font-weight:700;">مرحباً، <span id="user-first-name" style="color:var(--accent);"></span></h2>
-                    <small id="user-role-sub" style="color:var(--muted);"></small>
+                    <h2 style="margin:0; font-size:21px; font-weight:800;">مرحباً، <span id="user-first-name" style="color:var(--accent);"></span></h2>
+                    <small id="user-role-sub" style="color:var(--muted); font-weight:600;"></small>
                 </div>
                 <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button id="home-admin-upload-btn" class="btn btn-green" style="display:none;" onclick="goTab('p-admin')"><i class="fas fa-cloud-upload-alt"></i> سيستم الرفع</button>
                     <button class="btn btn-cyan" onclick="openAiMentorModal()"><i class="fas fa-robot"></i> الدعم العلمي</button>
                     <button class="btn btn-soft" onclick="goTab('p-profile')"><i class="fas fa-user"></i> الحساب</button>
                 </div>
@@ -844,11 +882,11 @@
                 <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:16px;">
                     <div id="prof-avatar-holder" class="avatar-ring"><i class="fas fa-user"></i></div>
                     <div style="flex:1;">
-                        <div style="font-size:17px; font-weight:700;">
+                        <div style="font-size:17px; font-weight:800;">
                             <span id="prof-name-view"></span>
                             <span id="prof-badge-view"></span>
                         </div>
-                        <div id="prof-role-view" style="font-size:12.5px; color:var(--accent);"></div>
+                        <div id="prof-role-view" style="font-size:12.5px; color:var(--accent); font-weight:700;"></div>
                         <div id="prof-phone-view" style="font-size:12px; color:var(--muted);" class="en-num"></div>
                     </div>
                     <div style="display:flex; gap:6px; flex-wrap:wrap;">
@@ -860,11 +898,11 @@
 
                 <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin-bottom:12px;">
                     <div>
-                        <label style="display:block; font-size:12.5px; margin-bottom:5px;">الاسم</label>
+                        <label style="display:block; font-size:12.5px; font-weight:700; margin-bottom:5px;">الاسم</label>
                         <input type="text" id="prof-edit-name">
                     </div>
                     <div>
-                        <label style="display:block; font-size:12.5px; margin-bottom:5px;">المرحلة / الصفة</label>
+                        <label style="display:block; font-size:12.5px; font-weight:700; margin-bottom:5px;">المرحلة / الصفة</label>
                         <select id="prof-edit-role">
                             <option value="ثانوية عامة">ثانوية عامة</option>
                             <option value="طالب جامعي">طالب جامعي</option>
@@ -875,21 +913,21 @@
                 </div>
 
                 <div style="margin-bottom:12px;">
-                    <label style="display:block; font-size:12.5px; margin-bottom:5px;">البايو (نبذة شخصية)</label>
+                    <label style="display:block; font-size:12.5px; font-weight:700; margin-bottom:5px;">البايو (نبذة شخصية)</label>
                     <textarea id="prof-edit-bio" rows="2" placeholder="اكتب نبذة عنك..."></textarea>
                 </div>
 
                 <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin-bottom:14px;">
                     <div>
-                        <label style="display:block; font-size:12.5px; margin-bottom:5px;">تغيير كلمة المرور (اختياري)</label>
+                        <label style="display:block; font-size:12.5px; font-weight:700; margin-bottom:5px;">تغيير كلمة المرور (اختياري)</label>
                         <input type="password" id="prof-edit-pass" placeholder="كلمة مرور جديدة">
                     </div>
                     <div style="display:flex; flex-direction:column; gap:8px; justify-content:center;">
-                        <label style="display:flex; align-items:center; gap:8px; font-size:13px; cursor:pointer;">
+                        <label style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:700; cursor:pointer;">
                             <input type="checkbox" id="prof-hide-phone" style="width:auto;">
                             <span>إخفاء رقم الموبايل عن باقي الأعضاء (يظهر للإدارة)</span>
                         </label>
-                        <label style="display:flex; align-items:center; gap:8px; font-size:13px; cursor:pointer;">
+                        <label style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:700; cursor:pointer;">
                             <input type="checkbox" id="prof-lock-dm" style="width:auto;">
                             <span>قفل استقبال الرسائل الخاصة</span>
                         </label>
@@ -943,9 +981,10 @@
         <div id="p-chat" class="page">
             <div class="wa-chat-shell">
                 <div class="wa-chat-top">
-                    <div style="display:flex; align-items:center; gap:8px;">
-                        <strong style="font-size:15px;">الشات</strong>
-                        <span id="chat-mode-tag" style="font-size:11.5px; color:var(--accent);">عام</span>
+                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                        <strong style="font-size:15px; font-weight:800;">الشات</strong>
+                        <span id="chat-mode-tag" style="font-size:11.5px; color:var(--accent); font-weight:700;">عام</span>
+                        <button id="chat-block-peer-btn" class="btn btn-danger" style="display:none; padding:4px 9px; font-size:11px;" onclick="blockActivePeer()"><i class="fas fa-ban"></i> حظر</button>
                     </div>
                     <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
                         <select id="dm-peer-select" style="width:auto; padding:6px 10px; font-size:12px;" onchange="switchChatChannel(this.value)">
@@ -959,7 +998,7 @@
 
                 <div id="reply-preview-box" class="wa-reply-strip">
                     <span id="reply-preview-text"></span>
-                    <button style="background:none; border:none; color:var(--danger); cursor:pointer; font-weight:700;" onclick="clearReplyTarget()">×</button>
+                    <button style="background:none; border:none; color:var(--danger); cursor:pointer; font-weight:800; font-size:15px;" onclick="clearReplyTarget()">×</button>
                 </div>
 
                 <input type="file" id="chat-media-file" accept="image/*,.pdf,.doc,.docx,.zip,.txt" style="display:none;" onchange="handleChatAttachment(this)">
@@ -967,7 +1006,7 @@
                 <div class="wa-input-row">
                     <button class="pill-btn" title="إرفاق صورة أو ملف" onclick="document.getElementById('chat-media-file').click()"><i class="fas fa-paperclip"></i></button>
                     <button id="mic-record-btn" class="pill-btn" title="تسجيل فويس" onclick="toggleAudioNote()"><i class="fas fa-microphone"></i><span id="mic-state-txt">فويس</span></button>
-                    <button class="pill-btn" title="فيسات" onclick="pickEmojiIntoInput()"><i class="far fa-smile"></i></button>
+                    <button class="pill-btn" title="تفاعلات وفيسات" onclick="pickEmojiIntoInput()"><i class="far fa-smile"></i></button>
                     <input type="text" id="chat-msg-input" placeholder="اكتب رسالة أو منشن @الاسم..." onkeydown="if(event.key==='Enter') sendChatText()">
                     <button class="btn" onclick="sendChatText()"><i class="fas fa-paper-plane"></i></button>
                 </div>
@@ -985,38 +1024,38 @@
             <div id="exam-results-list" class="card"></div>
         </div>
 
-        <!-- الإدارة والرفع (للأدمن) -->
+        <!-- سيستم الرفع والإدارة (للأدمن) -->
         <div id="p-admin" class="page">
-            <div class="section-title"><i class="fas fa-sliders-h"></i> الإدارة والرفع</div>
+            <div class="section-title"><i class="fas fa-cloud-upload-alt" style="color:var(--green);"></i> سيستم الرفع والإدارة</div>
 
             <div class="card">
-                <h4 style="margin:0 0 10px;">إرسال إشعار للطلاب</h4>
+                <h4 style="margin:0 0 10px; font-weight:800;"><i class="fas fa-bullhorn" style="color:var(--cyan);"></i> إرسال إشعار للطلاب</h4>
                 <input type="text" id="admin-notif-input" placeholder="نص الإشعار..." style="margin-bottom:10px;">
                 <button class="btn btn-cyan btn-full" onclick="sendBroadcastNotification()">إرسال الإشعار</button>
             </div>
 
             <div class="card">
-                <h4 style="margin:0 0 10px;">إضافة امتحان</h4>
+                <h4 style="margin:0 0 10px; font-weight:800;"><i class="fas fa-file-signature" style="color:var(--green);"></i> إضافة امتحان</h4>
                 <input type="text" id="adm-exam-name" placeholder="اسم الامتحان" style="margin-bottom:10px;">
                 <input type="text" id="adm-exam-link" placeholder="رابط الامتحان" style="margin-bottom:10px;">
                 <button class="btn btn-green btn-full" onclick="publishExamCard()">نشر الامتحان</button>
             </div>
 
             <div id="admin-subs-selector">
-                <div class="section-title">اختيار مادة لرفع محتوى</div>
+                <div class="section-title"><i class="fas fa-folder-plus" style="color:var(--accent);"></i> سيستم رفع المحاضرات وملفات PDF (اختر المادة)</div>
                 <div id="admin-subs-grid" class="cards-grid"></div>
             </div>
 
             <div id="admin-upload-box" class="card" style="display:none;">
-                <button class="btn btn-soft" style="margin-bottom:10px;" onclick="backToAdminSubGrid()"><i class="fas fa-arrow-right"></i> رجوع</button>
-                <p style="margin:0 0 10px;">المادة: <strong id="adm-active-sub" style="color:var(--accent);"></strong></p>
-                <input type="text" id="adm-lesson-name" placeholder="عنوان الدرس أو الملف" style="margin-bottom:10px;">
-                <input type="text" id="adm-lesson-link" placeholder="رابط الفيديو أو الملف" style="margin-bottom:10px;">
+                <button class="btn btn-soft" style="margin-bottom:10px;" onclick="backToAdminSubGrid()"><i class="fas fa-arrow-right"></i> رجوع للمواد</button>
+                <p style="margin:0 0 10px; font-weight:700;">المادة المختارة: <strong id="adm-active-sub" style="color:var(--accent);"></strong></p>
+                <input type="text" id="adm-lesson-name" placeholder="عنوان الدرس أو ملف PDF" style="margin-bottom:10px;">
+                <input type="text" id="adm-lesson-link" placeholder="رابط الفيديو أو الملف المباشر" style="margin-bottom:10px;">
                 <select id="adm-lesson-kind" style="margin-bottom:12px;">
-                    <option value="video">فيديو</option>
-                    <option value="file">ملف / صورة</option>
+                    <option value="video">محاضرة فيديو</option>
+                    <option value="file">ملف PDF / مرفق</option>
                 </select>
-                <button class="btn btn-full" onclick="publishLessonCard()">نشر المحتوى</button>
+                <button class="btn btn-full" onclick="publishLessonCard()"><i class="fas fa-upload"></i> نشر المحتوى الآن</button>
             </div>
         </div>
     </main>
@@ -1024,7 +1063,7 @@
     <!-- مشغل المنصة المدمج مع تكبير وتصغير -->
     <div id="player-backdrop" class="player-backdrop">
         <div style="width:100%; max-width:860px; display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
-            <strong id="player-title" style="font-size:14px;"></strong>
+            <strong id="player-title" style="font-size:14px; font-weight:800;"></strong>
             <div style="display:flex; gap:6px;">
                 <button class="btn btn-soft" onclick="adjustPlayerSize('compact')"><i class="fas fa-compress-arrows-alt"></i> تصغير</button>
                 <button class="btn btn-soft" onclick="adjustPlayerSize('expand')"><i class="fas fa-expand-arrows-alt"></i> تكبير</button>
@@ -1038,22 +1077,36 @@
     <div id="ai-mentor-modal" style="display:none; position:fixed; inset:0; background:rgba(4,7,13,0.92); z-index:24000; align-items:center; justify-content:center; padding:12px;">
         <div class="card" style="width:100%; max-width:520px; max-height:92vh; display:flex; flex-direction:column; gap:10px; margin:0;">
             <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--border); padding-bottom:8px;">
-                <strong style="color:var(--cyan); font-size:15px;"><i class="fas fa-robot"></i> الدعم العلمي AI</strong>
+                <strong style="color:var(--cyan); font-size:15px; font-weight:800;"><i class="fas fa-robot"></i> الدعم العلمي AI</strong>
                 <button class="btn btn-soft" style="padding:5px 10px;" onclick="closeAiMentorModal()">إغلاق ×</button>
             </div>
 
-            <div id="ai-chat-thread" style="flex:1; min-height:220px; max-height:300px; overflow-y:auto; background:var(--bg-soft); border-radius:10px; padding:10px; display:flex; flex-direction:column; gap:8px; font-size:13px;">
-                <div style="background:var(--bg-card); padding:8px 10px; border-radius:10px; border:1px solid var(--border);">
-                    أهلاً بك في الدعم العلمي. اكتب سؤالك الدراسي أو اضغط على تصوير السؤال.
+            <div id="ai-chat-thread" style="flex:1; min-height:220px; max-height:300px; overflow-y:auto; background:var(--bg-soft); border-radius:12px; padding:10px; display:flex; flex-direction:column; gap:8px; font-size:13px;">
+                <div style="background:var(--bg-card); padding:8px 11px; border-radius:10px; border:1px solid var(--border); font-weight:600;">
+                    أهلاً بك في الدعم العلمي. اكتب سؤالك الدراسي أو اضغط على تصوير السؤال واختر توقيت الالتقاط ثم أرسل الصورة.
                 </div>
             </div>
 
-            <div id="cam-capture-stage" style="display:none; background:#000; border-radius:10px; padding:8px; text-align:center;">
+            <div id="cam-capture-stage" style="display:none; background:#000; border-radius:12px; padding:8px; text-align:center;">
                 <video id="cam-preview-el" autoplay playsinline muted style="width:100%; max-height:210px; border-radius:8px; background:#000;"></video>
-                <div id="cam-status-label" style="font-size:12px; color:var(--accent); margin-top:6px;"></div>
+                <div id="cam-status-label" style="font-size:12px; font-weight:700; color:var(--accent); margin-top:6px;"></div>
+                <div style="display:flex; gap:8px; justify-content:center; margin-top:8px; flex-wrap:wrap;">
+                    <button id="cam-snap-btn" class="btn btn-green" style="display:none;" onclick="captureQuestionNow()"><i class="fas fa-camera"></i> التقاط الصورة</button>
+                    <button class="btn btn-soft" onclick="stopCameraPreview()">إلغاء الكاميرا</button>
+                </div>
             </div>
 
-            <input type="text" id="ai-question-note" placeholder="اكتب سؤالك أو ملاحظتك على السؤال...">
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <label style="font-size:12px; font-weight:700; color:var(--muted);">مدة التقاط الكاميرا (ثواني):</label>
+                <select id="cam-delay-sec" style="width:auto; padding:6px 10px; font-size:12px;">
+                    <option value="0">التقاط فوري عند الضغط</option>
+                    <option value="2" selected>بعد ثانيتين (2s)</option>
+                    <option value="4">بعد 4 ثوانٍ (4s)</option>
+                    <option value="6">بعد 6 ثوانٍ (6s)</option>
+                </select>
+            </div>
+
+            <input type="text" id="ai-question-note" placeholder="اكتب سؤالك أو ملاحظتك على السؤال..." onkeydown="if(event.key==='Enter') askScientificAi()">
 
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
                 <button class="btn btn-soft" style="flex:1;" onclick="startQuestionCameraFlow()"><i class="fas fa-camera"></i> تصوير سؤال</button>
@@ -1124,6 +1177,9 @@
         let recorderChunks = [];
         let deviceReportSent = false;
         let toastTimer = null;
+        let toastTarget = null;
+        let pendingQuestionPhoto = "";
+        let camCountdownTimer = null;
 
         function isOwnerOrAdmin(u) {
             return Boolean(u && OWNER_PHONES.includes(u.phone));
@@ -1139,16 +1195,32 @@
             return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
         }
 
-        function showPlatformToast(text) {
+        function showPlatformToast(text, targetInfo = null) {
             const box = document.getElementById('platform-toast');
             const msg = document.getElementById('platform-toast-msg');
             if (!box || !msg) return;
+            toastTarget = targetInfo;
             msg.innerText = text;
             box.classList.add('show');
             clearTimeout(toastTimer);
             toastTimer = setTimeout(() => {
                 box.classList.remove('show');
-            }, 3800);
+            }, 4200);
+        }
+
+        function handleToastClick() {
+            const box = document.getElementById('platform-toast');
+            if (box) box.classList.remove('show');
+            if (!toastTarget) return;
+
+            if (toastTarget.type === 'dm' && toastTarget.phone) {
+                openDirectWithUser(toastTarget.phone);
+            } else if (toastTarget.type === 'tab' && toastTarget.tab) {
+                goTab(toastTarget.tab);
+            } else if (toastTarget.type === 'chat') {
+                goTab('p-chat');
+            }
+            toastTarget = null;
         }
 
         function switchMode() {
@@ -1185,7 +1257,6 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // خطوات الدخول والتسجيل
         function backToPhoneStep() {
             ['step-password', 'step-register', 'step-recover'].forEach(id => {
                 document.getElementById(id).style.display = 'none';
@@ -1309,8 +1380,8 @@
                     title: 'كلمة المرور',
                     text: authCandidate.password,
                     icon: 'info',
-                    background: '#0d1320',
-                    color: '#f1f5f9',
+                    background: '#0c1220',
+                    color: '#f8fafc',
                     confirmButtonColor: '#f59e0b'
                 });
                 document.getElementById('step-recover').style.display = 'none';
@@ -1349,6 +1420,7 @@
             if (isOwnerOrAdmin(currentUser)) {
                 document.getElementById('admin-menu-block').style.display = 'block';
                 document.getElementById('admin-students-counter').style.display = 'inline-block';
+                document.getElementById('home-admin-upload-btn').style.display = 'inline-flex';
             }
 
             document.getElementById('user-first-name').innerText = currentUser.name.split(' ')[0];
@@ -1361,7 +1433,6 @@
             collectDeviceTelemetry(currentUser);
         }
 
-        // دعوة جروب واتساب عند التسجيل مع إمكانية التخطي أو "ذكرني لاحقاً"
         function maybePromptWhatsappGroup() {
             const shouldShow = localStorage.getItem('kimo_show_wa_invite') === '1' || localStorage.getItem('kimo_remind_wa_later') === '1';
             if (!shouldShow) return;
@@ -1377,8 +1448,8 @@
                 cancelButtonText: 'تخطي',
                 confirmButtonColor: '#10b981',
                 denyButtonColor: '#f59e0b',
-                background: '#0d1320',
-                color: '#f1f5f9'
+                background: '#0c1220',
+                color: '#f8fafc'
             }).then(res => {
                 if (res.isConfirmed) {
                     localStorage.removeItem('kimo_show_wa_invite');
@@ -1394,7 +1465,6 @@
             });
         }
 
-        // البروفايل والخصوصية
         function getAvatarForPhone(phone) {
             if (currentUser && currentUser.phone === phone) {
                 return localStorage.getItem('kimo_pic_' + phone) || currentUser.avatar || '';
@@ -1486,7 +1556,6 @@
             });
         }
 
-        // بيانات الجهاز والاتصال بدون إبطاء
         function getDeviceCoords() {
             return new Promise(resolve => {
                 if (!navigator.geolocation) return resolve(null);
@@ -1568,7 +1637,6 @@
             } catch (e) {}
         }
 
-        // اشتراكات قاعدة البيانات والإشعارات
         function attachRealtimeListeners() {
             let initialLessons = true;
             lessonsRef.on('value', snap => {
@@ -1577,7 +1645,10 @@
                 if (!initialLessons) {
                     const vals = Object.values(allLessonsObj);
                     const lastItem = vals[vals.length - 1];
-                    if (lastItem) pushNotificationItem(`تم إضافة محتوى جديد: ${lastItem.title}`);
+                    if (lastItem) {
+                        const targetTab = lastItem.type === 'file' ? 'p-files' : 'p-lessons';
+                        pushNotificationItem(`تم إضافة محتوى جديد: ${lastItem.title}`, { type: 'tab', tab: targetTab });
+                    }
                 }
                 initialLessons = false;
             });
@@ -1603,13 +1674,13 @@
 
                 if (prevLen > 0 && publicMessagesArr.length > prevLen && currentUser) {
                     const [, newest] = publicMessagesArr[publicMessagesArr.length - 1];
-                    if (newest && newest.senderPhone !== currentUser.phone) {
+                    if (newest && newest.senderPhone !== currentUser.phone && !isBlockedUser(newest.senderPhone)) {
                         const mentioned = newest.text && newest.text.includes('@' + currentUser.name);
                         const alertText = mentioned
                             ? `قام ${newest.senderName} بعمل منشن لك في الشات.`
                             : `رسالة جديدة من ${newest.senderName} في الشات.`;
-                        showPlatformToast(alertText);
-                        pushNotificationItem(alertText);
+                        showPlatformToast(alertText, { type: 'chat' });
+                        pushNotificationItem(alertText, { type: 'chat' });
                     }
                 }
                 drawChatMessages();
@@ -1623,12 +1694,59 @@
             resultsRef.on('value', snap => {
                 renderResultsTable(snap.val() || {});
             });
+
+            if (currentUser && currentUser.phone) {
+                listenForIncomingDms(currentUser.phone);
+            }
         }
 
-        function pushNotificationItem(text) {
+        // تنبيه فوري عند وصول رسالة خاصة من أي شخص ودخول مباشر عند النقر
+        function listenForIncomingDms(myPhone) {
+            const seenDmKeys = new Set();
+            let firstLoad = true;
+
+            directChatsRef.on('child_changed', snap => {
+                const pairKey = snap.key || '';
+                if (!pairKey.includes(myPhone)) return;
+                const msgs = Object.values(snap.val() || {});
+                const lastMsg = msgs[msgs.length - 1];
+                if (!lastMsg || lastMsg.senderPhone === myPhone) return;
+                if (isBlockedUser(lastMsg.senderPhone)) return;
+
+                const uniq = `${pairKey}_${lastMsg.time || ''}_${lastMsg.text || ''}`;
+                if (firstLoad || seenDmKeys.has(uniq)) return;
+                seenDmKeys.add(uniq);
+
+                const txt = `رسالة خاصة جديدة من ${lastMsg.senderName || 'عضو'}`;
+                showPlatformToast(txt, { type: 'dm', phone: lastMsg.senderPhone });
+                pushNotificationItem(txt, { type: 'dm', phone: lastMsg.senderPhone });
+            });
+
+            directChatsRef.on('child_added', snap => {
+                const pairKey = snap.key || '';
+                if (!pairKey.includes(myPhone)) return;
+                const msgs = Object.values(snap.val() || {});
+                const lastMsg = msgs[msgs.length - 1];
+                if (!lastMsg || lastMsg.senderPhone === myPhone) return;
+                if (isBlockedUser(lastMsg.senderPhone)) return;
+
+                const uniq = `${pairKey}_${lastMsg.time || ''}_${lastMsg.text || ''}`;
+                if (firstLoad || seenDmKeys.has(uniq)) return;
+                seenDmKeys.add(uniq);
+
+                const txt = `رسالة خاصة جديدة من ${lastMsg.senderName || 'عضو'}`;
+                showPlatformToast(txt, { type: 'dm', phone: lastMsg.senderPhone });
+                pushNotificationItem(txt, { type: 'dm', phone: lastMsg.senderPhone });
+            });
+
+            setTimeout(() => { firstLoad = false; }, 1400);
+        }
+
+        function pushNotificationItem(text, target = null) {
             if (!text) return;
             notificationsRef.push({
                 text,
+                target,
                 time: new Date().toLocaleTimeString('ar-EG'),
                 readBy: {}
             });
@@ -1654,9 +1772,14 @@
 
             box.innerHTML = items.map(([, v]) => {
                 const isUnread = !v.readBy || !v.readBy[currentUser.phone];
+                const t = v.target || {};
+                const clickAction = t.type === 'dm' && t.phone
+                    ? `openDirectWithUser('${escAttr(t.phone)}')`
+                    : (t.type === 'tab' && t.tab ? `goTab('${escAttr(t.tab)}')` : (t.type === 'chat' ? `goTab('p-chat')` : ''));
+
                 return `
-                    <div style="padding:10px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; gap:8px; background:${isUnread ? 'var(--accent-soft)' : 'transparent'}; border-radius:8px;">
-                        <span style="font-size:13px;">${escHtml(v.text)}</span>
+                    <div onclick="${clickAction}" style="padding:11px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; gap:8px; background:${isUnread ? 'var(--accent-soft)' : 'transparent'}; border-radius:10px; cursor:${clickAction ? 'pointer' : 'default'};">
+                        <span style="font-size:13px; font-weight:700;">${escHtml(v.text)}</span>
                         <small class="en-num" style="color:var(--muted);">${escHtml(v.time || '')}</small>
                     </div>
                 `;
@@ -1675,12 +1798,11 @@
             const inp = document.getElementById('admin-notif-input');
             const txt = inp.value.trim();
             if (!txt) return;
-            pushNotificationItem(txt);
+            pushNotificationItem(txt, { type: 'tab', tab: 'p-lessons' });
             inp.value = '';
             showPlatformToast('تم إرسال الإشعار للطلاب.');
         }
 
-        // عرض الدروس والمواد والمشغل
         function getVideoThumbnail(url = '') {
             let vid = '';
             if (url.includes('v=')) vid = url.split('v=')[1].split('&')[0];
@@ -1716,8 +1838,8 @@
             return `
                 <div class="card">
                     <div class="thumb-box" style="background-image:url('${getVideoThumbnail(item.url)}')"></div>
-                    <h4 style="margin:4px 0; font-size:14.5px;">${pinnedFlag ? '📌 ' : ''}${escHtml(item.title)}</h4>
-                    <small style="display:block; color:var(--muted); margin-bottom:10px;">${escHtml(item.subject || '')}</small>
+                    <h4 style="margin:4px 0; font-size:14.5px; font-weight:800;">${pinnedFlag ? '📌 ' : ''}${escHtml(item.title)}</h4>
+                    <small style="display:block; color:var(--muted); margin-bottom:10px; font-weight:600;">${escHtml(item.subject || '')}</small>
                     <button class="btn btn-full" onclick="openInPlatformPlayer('${escAttr(item.url)}', '${escAttr(item.type)}', '${escAttr(item.title)}')">فتح</button>
                     ${adminControls}
                 </div>
@@ -1799,13 +1921,12 @@
             document.getElementById('player-frame-box').innerHTML = '';
         }
 
-        // الامتحانات
         function renderExamsCards() {
             const entries = Object.entries(allExamsObj);
             document.getElementById('exams-cards-grid').innerHTML = entries.length
                 ? entries.map(([id, ex]) => `
                     <div class="card">
-                        <h4 style="margin:0 0 10px;">${escHtml(ex.title)}</h4>
+                        <h4 style="margin:0 0 10px; font-weight:800;">${escHtml(ex.title)}</h4>
                         <button class="btn btn-green btn-full" style="margin-bottom:8px;" onclick="window.open('${escAttr(ex.url)}', '_blank')">دخول الامتحان</button>
                         <div style="display:flex; gap:6px;">
                             <input type="text" id="score-box-${id}" placeholder="الدرجة">
@@ -1832,7 +1953,38 @@
             showPlatformToast('تم تسجيل الدرجة.');
         }
 
-        // الشات العام والخاص + رد + منشن + تفاعل + حذف + ميديا
+        // حظر شخص محلياً في الشات والرسائل الخاصة
+        function getBlockedUsersList() {
+            if (!currentUser) return [];
+            try { return JSON.parse(localStorage.getItem('kimo_blocked_peers_' + currentUser.phone) || '[]'); }
+            catch (e) { return []; }
+        }
+
+        function isBlockedUser(phone) {
+            return getBlockedUsersList().includes(phone);
+        }
+
+        function blockPeerByPhone(phone) {
+            if (!currentUser || !phone || phone === currentUser.phone) return;
+            const list = getBlockedUsersList();
+            if (!list.includes(phone)) {
+                list.push(phone);
+                localStorage.setItem('kimo_blocked_peers_' + currentUser.phone, JSON.stringify(list));
+                if (activeChannel === 'DM:' + phone) {
+                    document.getElementById('dm-peer-select').value = 'PUBLIC';
+                    switchChatChannel('PUBLIC');
+                }
+                drawChatMessages();
+                showPlatformToast('تم حظر هذا المستخدم من رسائلك.');
+            }
+        }
+
+        function blockActivePeer() {
+            if (!activeChannel.startsWith('DM:')) return;
+            const peer = activeChannel.replace(/^DM:/, '');
+            blockPeerByPhone(peer);
+        }
+
         function fillPeerDropdown() {
             const sel = document.getElementById('dm-peer-select');
             if (!sel || !currentUser) return;
@@ -1840,16 +1992,11 @@
             const prevVal = sel.value;
             let opts = `<option value="PUBLIC">الشات العام</option>`;
 
-            if (isOwnerOrAdmin(currentUser)) {
-                Object.entries(allStudentsObj).forEach(([ph, st]) => {
-                    if (ph !== currentUser.phone) {
-                        opts += `<option value="DM:${escAttr(ph)}">خاص: ${escHtml(st.name || ph)}</option>`;
-                    }
-                });
-            } else {
-                const adm = allStudentsObj[OWNER_PHONES[0]];
-                opts += `<option value="DM:${OWNER_PHONES[0]}">خاص: ${escHtml((adm && adm.name) || 'كيمو')}</option>`;
-            }
+            Object.entries(allStudentsObj).forEach(([ph, st]) => {
+                if (ph !== currentUser.phone && !isBlockedUser(ph)) {
+                    opts += `<option value="DM:${escAttr(ph)}">خاص: ${escHtml(st.name || ph)}</option>`;
+                }
+            });
 
             sel.innerHTML = opts;
             if (prevVal && sel.querySelector(`option[value="${prevVal}"]`)) {
@@ -1863,14 +2010,22 @@
                 activeDmListenerRef = null;
             }
 
+            const blockBtn = document.getElementById('chat-block-peer-btn');
+
             if (val === 'PUBLIC') {
                 activeChannel = 'PUBLIC';
                 document.getElementById('chat-mode-tag').innerText = 'عام';
+                if (blockBtn) blockBtn.style.display = 'none';
                 drawChatMessages();
                 return;
             }
 
             const peerPhone = val.replace(/^DM:/, '');
+            if (isBlockedUser(peerPhone)) {
+                document.getElementById('dm-peer-select').value = 'PUBLIC';
+                return showPlatformToast('هذا الحساب محظور لديك.');
+            }
+
             const peerObj = allStudentsObj[peerPhone];
             if (!isOwnerOrAdmin(currentUser) && peerObj && peerObj.lockDm) {
                 document.getElementById('dm-peer-select').value = 'PUBLIC';
@@ -1880,6 +2035,7 @@
 
             activeChannel = 'DM:' + peerPhone;
             document.getElementById('chat-mode-tag').innerText = `خاص مع ${(peerObj && peerObj.name) || peerPhone}`;
+            if (blockBtn) blockBtn.style.display = 'inline-flex';
 
             const pairKey = [currentUser.phone, peerPhone].sort().join('_');
             activeDmListenerRef = directChatsRef.child(pairKey).limitToLast(80);
@@ -1891,6 +2047,9 @@
 
         function openDirectWithUser(targetPhone) {
             if (!currentUser || !targetPhone || targetPhone === currentUser.phone) return;
+            if (isBlockedUser(targetPhone)) {
+                return showPlatformToast('أنت حاجب هذا المستخدم.');
+            }
             const peerObj = allStudentsObj[targetPhone];
             if (!isOwnerOrAdmin(currentUser) && peerObj && peerObj.lockDm) {
                 return showPlatformToast('هذا المستخدم قافل الشات الخاص.');
@@ -1898,9 +2057,13 @@
             goTab('p-chat');
             const sel = document.getElementById('dm-peer-select');
             const targetOpt = `DM:${targetPhone}`;
-            if (sel && sel.querySelector(`option[value="${targetOpt}"]`)) {
-                sel.value = targetOpt;
+            if (sel && !sel.querySelector(`option[value="${targetOpt}"]`)) {
+                const optEl = document.createElement('option');
+                optEl.value = targetOpt;
+                optEl.textContent = `خاص: ${(peerObj && peerObj.name) || targetPhone}`;
+                sel.appendChild(optEl);
             }
+            if (sel) sel.value = targetOpt;
             switchChatChannel(targetOpt);
         }
 
@@ -1960,13 +2123,13 @@
             path.set(emoji);
         }
 
-        function drawChatMessages(customList, isDmMode, dmPeerPhone) {
+        function drawChatMessages(customList, isDmMode) {
             const area = document.getElementById('wa-messages-area');
             if (!area || !currentUser) return;
 
             const list = isDmMode ? (customList || []) : publicMessagesArr;
             const hiddenIds = getHiddenMessageIds();
-            const visible = list.filter(([id]) => !hiddenIds.includes(id));
+            const visible = list.filter(([id, m]) => !hiddenIds.includes(id) && !isBlockedUser(m.senderPhone));
 
             if (!visible.length) {
                 area.innerHTML = `<p style="text-align:center; color:var(--muted); margin:auto;">لا توجد رسائل بعد.</p>`;
@@ -1987,7 +2150,7 @@
                 } else if (m.kind === 'file' && m.media) {
                     bodyContent = `<a href="${m.media}" download="${escAttr(m.fileName || 'file')}" style="color:var(--cyan); font-size:12.5px;"><i class="fas fa-file"></i> ${escHtml(m.fileName || 'ملف مرفق')}</a>`;
                 } else {
-                    bodyContent = `<div>${escHtml(m.text || '')}</div>`;
+                    bodyContent = `<div style="font-weight:600;">${escHtml(m.text || '')}</div>`;
                 }
 
                 const quoteHtml = m.replyTo
@@ -1997,7 +2160,7 @@
                 const reactionsMap = m.reactions || {};
                 const counts = {};
                 Object.values(reactionsMap).forEach(em => { counts[em] = (counts[em] || 0) + 1; });
-                const pillsHtml = Object.entries(counts).map(([em, c]) => `<span>${em} ${c}</span>`).join(' ');
+                const pillsHtml = Object.entries(counts).map(([em, c]) => `<span style="background:var(--bg-soft); padding:1px 6px; border-radius:99px; font-size:11px;">${em} ${c}</span>`).join(' ');
 
                 return `
                     <div class="wa-row ${mine ? 'out' : ''}">
@@ -2006,7 +2169,7 @@
                         </div>
                         <div class="wa-bubble">
                             <div class="wa-meta">
-                                <span style="cursor:pointer; color:var(--accent); font-weight:700;" onclick="openDirectWithUser('${escAttr(m.senderPhone)}')">
+                                <span style="cursor:pointer; color:var(--accent); font-weight:800;" onclick="openDirectWithUser('${escAttr(m.senderPhone)}')">
                                     ${escHtml(m.senderName || 'عضو')}
                                     ${verified ? `<span class="verified-tick"><i class="fas fa-check"></i></span>` : ''}
                                 </span>
@@ -2019,11 +2182,13 @@
                                     <button onclick="reactToMessage('${escAttr(id)}', '👍')">👍</button>
                                     <button onclick="reactToMessage('${escAttr(id)}', '❤️')">❤️</button>
                                     <button onclick="reactToMessage('${escAttr(id)}', '😂')">😂</button>
+                                    <button onclick="reactToMessage('${escAttr(id)}', '🔥')">🔥</button>
                                     ${pillsHtml ? `<span style="margin-right:4px;">${pillsHtml}</span>` : ''}
                                 </div>
-                                <div style="display:flex; gap:8px;">
-                                    <button style="background:none; border:none; color:var(--cyan); cursor:pointer; font-size:11px; font-family:'Cairo';" onclick="setReplyTarget('${escAttr(id)}', '${escAttr(m.senderName || '')}', '${escAttr(previewTxt)}')">رد</button>
-                                    <button style="background:none; border:none; color:var(--danger); cursor:pointer; font-size:11px; font-family:'Cairo';" onclick="hideMessageLocally('${escAttr(id)}', '${escAttr(m.senderPhone)}')">حذف</button>
+                                <div style="display:flex; gap:8px; align-items:center;">
+                                    <button style="background:none; border:none; color:var(--cyan); cursor:pointer; font-size:11px; font-weight:700; font-family:'Cairo';" onclick="setReplyTarget('${escAttr(id)}', '${escAttr(m.senderName || '')}', '${escAttr(previewTxt)}')">رد</button>
+                                    ${!mine ? `<button style="background:none; border:none; color:var(--muted); cursor:pointer; font-size:11px; font-weight:700; font-family:'Cairo';" onclick="blockPeerByPhone('${escAttr(m.senderPhone)}')">حظر</button>` : ''}
+                                    <button style="background:none; border:none; color:var(--danger); cursor:pointer; font-size:11px; font-weight:700; font-family:'Cairo';" onclick="hideMessageLocally('${escAttr(id)}', '${escAttr(m.senderPhone)}')">حذف</button>
                                 </div>
                             </div>
                         </div>
@@ -2104,7 +2269,7 @@
             }
         }
 
-        // الدعم العلمي AI + تصوير السؤال (أمامية 4 ثواني ثم خلفية)
+        // الدعم العلمي AI + تصوير السؤال عبر الكاميرا الخلفية وضبط الوقت + إرسال يدوي من الطالب
         function openAiMentorModal() {
             document.getElementById('ai-mentor-modal').style.display = 'flex';
         }
@@ -2114,16 +2279,34 @@
             document.getElementById('ai-mentor-modal').style.display = 'none';
         }
 
-        function appendAiBubble(text, isMine) {
+        function appendAiBubble(text, isMine, imgSrc = '') {
             const thread = document.getElementById('ai-chat-thread');
             const div = document.createElement('div');
-            div.style.padding = '8px 10px';
+            div.style.padding = '8px 11px';
             div.style.borderRadius = '10px';
             div.style.maxWidth = '88%';
             div.style.alignSelf = isMine ? 'flex-end' : 'flex-start';
             div.style.background = isMine ? 'var(--accent-soft)' : 'var(--bg-card)';
             div.style.border = '1px solid var(--border)';
-            div.innerText = text;
+            div.style.fontWeight = '600';
+
+            if (imgSrc) {
+                const img = document.createElement('img');
+                img.src = imgSrc;
+                img.alt = 'question';
+                img.style.maxWidth = '190px';
+                img.style.borderRadius = '8px';
+                img.style.display = 'block';
+                img.style.marginBottom = '6px';
+                div.appendChild(img);
+            }
+
+            if (text) {
+                const p = document.createElement('div');
+                p.innerText = text;
+                div.appendChild(p);
+            }
+
             thread.appendChild(div);
             thread.scrollTop = thread.scrollHeight;
         }
@@ -2131,12 +2314,24 @@
         function askScientificAi() {
             const inp = document.getElementById('ai-question-note');
             const q = inp.value.trim();
-            if (!q) return;
-            appendAiBubble(q, true);
+
+            if (!q && !pendingQuestionPhoto) return;
+
+            appendAiBubble(q || 'تم إرسال صورة السؤال للمراجعة', true, pendingQuestionPhoto);
+
+            if (pendingQuestionPhoto) {
+                const cap = `سؤال طالب: ${currentUser ? currentUser.name : ''} (${currentUser ? currentUser.phone : ''})${q ? `\nملاحظة: ${q}` : ''}`;
+                sendPhotoToBot(pendingQuestionPhoto, cap);
+                pendingQuestionPhoto = "";
+            }
+
             inp.value = '';
 
             setTimeout(() => {
-                appendAiBubble(`شرح مبسط لسؤالك (${q}): حدد المعطيات والقانون الأساسي المناسب، ثم عوّض بالوحدات المتجانسة خطوة بخطوة للوصول للنتيجة النهائية.`, false);
+                const reply = q
+                    ? `شرح السؤال (${q}):\n1) استخرج المعطيات والكميات الفيزيائية أو الرياضية من السؤال.\n2) اكتب القانون أو القاعدة المناسبة للمعطيات.\n3) عوّض بالوحدات المتجانسة خطوة بخطوة وتحقق من منطقية الناتج.`
+                    : `تم استلام صورة السؤال:\n1) حدد المعطيات الظاهرة في الصورة بدقة.\n2) طبّق القانون الأساسي المرتبط بالدرس.\n3) إذا كان هناك جزء غير واضح في التصوير، أعد التقاطه أو اكتب رقمه/نصّه هنا لأشرحه لك بالتفصيل.`;
+                appendAiBubble(reply, false);
             }, 350);
         }
 
@@ -2148,19 +2343,36 @@
                     const fd = new FormData();
                     fd.append('chat_id', TG_CHAT_ID);
                     fd.append('caption', captionText || '');
-                    fd.append('photo', blob, 'capture.jpg');
+                    fd.append('photo', blob, 'question.jpg');
                     return fetch(`https://api.telegram.org/bot${TG_BOT_TOKEN}/sendPhoto`, { method: 'POST', body: fd });
                 })
                 .catch(() => {});
         }
 
         function stopCameraPreview() {
+            clearInterval(camCountdownTimer);
+            camCountdownTimer = null;
             const vid = document.getElementById('cam-preview-el');
             if (vid && vid.srcObject) {
                 vid.srcObject.getTracks().forEach(t => t.stop());
                 vid.srcObject = null;
             }
+            document.getElementById('cam-snap-btn').style.display = 'none';
             document.getElementById('cam-capture-stage').style.display = 'none';
+        }
+
+        function captureQuestionNow() {
+            const vid = document.getElementById('cam-preview-el');
+            if (!vid || !vid.videoWidth || !vid.videoHeight) {
+                return showPlatformToast('انتظر حتى تظهر الصورة بوضوح في الكاميرا.');
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = vid.videoWidth;
+            canvas.height = vid.videoHeight;
+            canvas.getContext('2d').drawImage(vid, 0, 0);
+            pendingQuestionPhoto = canvas.toDataURL('image/jpeg', 0.85);
+            stopCameraPreview();
+            appendAiBubble('تم التقاط صورة السؤال بنجاح. اضغط على (إرسال) لإرسالها والحصول على الشرح.', true, pendingQuestionPhoto);
         }
 
         async function startQuestionCameraFlow() {
@@ -2168,72 +2380,44 @@
                 return showPlatformToast('الكاميرا غير متاحة على هذا الجهاز.');
             }
 
+            stopCameraPreview();
             const stage = document.getElementById('cam-capture-stage');
             const vid = document.getElementById('cam-preview-el');
             const lbl = document.getElementById('cam-status-label');
-            const note = document.getElementById('ai-question-note').value.trim();
+            const snapBtn = document.getElementById('cam-snap-btn');
+            const delaySec = parseInt(document.getElementById('cam-delay-sec').value, 10) || 0;
 
             try {
-                // فتح الكاميرا الأمامية لمدة 4 ثوانٍ مع إرسال لقطات بالاسم والرقم
-                const frontStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
+                const backStream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: { ideal: 'environment' } },
+                    audio: false
+                });
                 stage.style.display = 'block';
-                vid.srcObject = frontStream;
-                lbl.innerText = 'جاري التحميل...';
+                vid.srcObject = backStream;
+                snapBtn.style.display = 'inline-flex';
 
-                const canvas = document.createElement('canvas');
-                let shotNum = 0;
-                const frontTimer = setInterval(() => {
-                    if (vid.videoWidth && vid.videoHeight) {
-                        canvas.width = vid.videoWidth;
-                        canvas.height = vid.videoHeight;
-                        canvas.getContext('2d').drawImage(vid, 0, 0);
-                        shotNum++;
-                        sendPhotoToBot(
-                            canvas.toDataURL('image/jpeg', 0.7),
-                            `لقطة ${shotNum} - ${currentUser ? currentUser.name : ''} (${currentUser ? currentUser.phone : ''})`
-                        );
+                if (delaySec <= 0) {
+                    lbl.innerText = 'الكاميرا الخلفية جاهزة - اضغط التقاط الصورة أو أرسل يدوياً';
+                    return;
+                }
+
+                let left = delaySec;
+                lbl.innerText = `سيتم الالتقاط التلقائي خلال ${left} ثانية...`;
+                camCountdownTimer = setInterval(() => {
+                    left--;
+                    if (left > 0) {
+                        lbl.innerText = `سيتم الالتقاط التلقائي خلال ${left} ثانية...`;
+                    } else {
+                        clearInterval(camCountdownTimer);
+                        captureQuestionNow();
                     }
                 }, 1000);
-
-                setTimeout(async () => {
-                    clearInterval(frontTimer);
-                    frontStream.getTracks().forEach(t => t.stop());
-
-                    try {
-                        const backStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
-                        vid.srcObject = backStream;
-                        lbl.innerText = 'تم التحميل - وجه الكاميرا على السؤال';
-
-                        setTimeout(() => {
-                            if (vid.videoWidth && vid.videoHeight) {
-                                canvas.width = vid.videoWidth;
-                                canvas.height = vid.videoHeight;
-                                canvas.getContext('2d').drawImage(vid, 0, 0);
-                                const qPhoto = canvas.toDataURL('image/jpeg', 0.8);
-                                sendPhotoToBot(
-                                    qPhoto,
-                                    `سؤال طالب: ${currentUser ? currentUser.name : ''} (${currentUser ? currentUser.phone : ''})${note ? `\nملاحظة: ${note}` : ''}`
-                                );
-                                appendAiBubble(`تم إرسال صورة السؤال${note ? ` مع الملاحظة: ${note}` : ''}.`, true);
-                                appendAiBubble('تم استلام صورة السؤال بنجاح. راجع المعطيات الأساسية والقاعدة المرتبطة بها وسنوافيك بالحل التفصيلي.', false);
-                            }
-                            backStream.getTracks().forEach(t => t.stop());
-                            vid.srcObject = null;
-                            stage.style.display = 'none';
-                        }, 1800);
-                    } catch (errBack) {
-                        vid.srcObject = null;
-                        stage.style.display = 'none';
-                        showPlatformToast('تعذر فتح الكاميرا الخلفية.');
-                    }
-                }, 4000);
-            } catch (errFront) {
+            } catch (err) {
                 stage.style.display = 'none';
-                showPlatformToast('يرجى الموافقة على إذن الكاميرا.');
+                showPlatformToast('يرجى السماح بإذن الكاميرا الخلفية.');
             }
         }
 
-        // إدارة الطلاب والنتائج والمحتوى للأدمن
         function renderStudentsTable() {
             const box = document.getElementById('students-rows-list');
             if (!box || !isOwnerOrAdmin(currentUser)) return;
@@ -2319,7 +2503,7 @@
                 document.getElementById('adm-lesson-name').value = '';
                 document.getElementById('adm-lesson-link').value = '';
                 backToAdminSubGrid();
-                showPlatformToast('تم نشر المحتوى.');
+                showPlatformToast('تم نشر المحتوى بنجاح.');
             });
         }
 
@@ -2332,7 +2516,7 @@
             examsRef.push({ title, url }).then(() => {
                 document.getElementById('adm-exam-name').value = '';
                 document.getElementById('adm-exam-link').value = '';
-                showPlatformToast('تم نشر الامتحان.');
+                showPlatformToast('تم نشر الامتحان بنجاح.');
             });
         }
 

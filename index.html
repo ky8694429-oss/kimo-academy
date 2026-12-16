@@ -1,0 +1,446 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="VIBEZ — Premium Streetwear. Discover the latest collection.">
+  <title>VIBEZ — VIBESBRAND.EG</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- INTRO -->
+  <div class="intro-screen" id="introScreen">
+    <div class="intro-logo" id="introLogo">
+      <span class="intro-mark">V</span>
+      <span class="intro-name">VIBEZ</span>
+      <span class="intro-subtitle">VIBESBRAND.EG</span>
+    </div>
+    <div class="intro-line"></div>
+  </div>
+
+  <!-- ANNOUNCEMENT -->
+  <div class="announcement-bar">
+    <p data-ar="اكتشف أحدث قطع VIBEZ — أسلوبك يبدأ من هنا"
+       data-en="DISCOVER THE LATEST VIBEZ COLLECTION">
+      اكتشف أحدث قطع VIBEZ — أسلوبك يبدأ من هنا
+    </p>
+  </div>
+
+  <!-- HEADER -->
+  <header class="site-header" id="siteHeader">
+    <button class="icon-btn menu-trigger" id="menuToggle" aria-label="Open menu">
+      <span></span><span></span>
+    </button>
+
+    <a href="#" class="brand-logo" aria-label="VIBEZ Home">
+      <span class="brand-symbol">V</span>
+      <span class="brand-name">VIBEZ</span>
+    </a>
+
+    <nav class="desktop-nav">
+      <a href="#home" data-ar="الرئيسية" data-en="HOME">الرئيسية</a>
+      <a href="#shop" data-ar="المتجر" data-en="SHOP">المتجر</a>
+      <a href="#categories" data-ar="الأقسام" data-en="CATEGORIES">الأقسام</a>
+      <a href="#about" data-ar="عن VIBEZ" data-en="ABOUT">عن VIBEZ</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="language-switch" id="languageToggle" aria-label="Change language">EN</button>
+      <button class="icon-btn search-trigger" id="searchToggle" aria-label="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="10.8" cy="10.8" r="6.8"></circle>
+          <path d="m16 16 5 5"></path>
+        </svg>
+      </button>
+      <button class="icon-btn cart-trigger" id="cartToggle" aria-label="Shopping cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 8H6"></path>
+          <circle cx="10" cy="21" r="1"></circle>
+          <circle cx="18" cy="21" r="1"></circle>
+        </svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-menu-close" id="mobileMenuClose" aria-label="Close menu">×</button>
+    <a href="#home" data-ar="الرئيسية" data-en="HOME">الرئيسية</a>
+    <a href="#shop" data-ar="المتجر" data-en="SHOP">المتجر</a>
+    <a href="#categories" data-ar="الأقسام" data-en="CATEGORIES">الأقسام</a>
+    <a href="#about" data-ar="عن VIBEZ" data-en="ABOUT">عن VIBEZ</a>
+    <a href="https://www.instagram.com/vibezbrand.eg/" target="_blank" rel="noopener">INSTAGRAM ↗</a>
+    <a href="https://www.tiktok.com/@vibezbrand.eg" target="_blank" rel="noopener">TIKTOK ↗</a>
+  </div>
+
+  <!-- SEARCH PANEL -->
+  <section class="search-panel" id="searchPanel">
+    <div class="search-inner">
+      <input id="searchInput" type="search"
+        placeholder="ابحث عن منتج..."
+        data-placeholder-ar="ابحث عن منتج..."
+        data-placeholder-en="Search products...">
+      <button id="searchClose" aria-label="Close search">×</button>
+    </div>
+  </section>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero-section" id="home">
+      <div class="hero-background"></div>
+      <div class="hero-content">
+        <p class="eyebrow" data-ar="أسلوب مختلف. حضور أقوى." data-en="A DIFFERENT STYLE. A STRONGER PRESENCE.">
+          أسلوب مختلف. حضور أقوى.
+        </p>
+
+        <h1>
+          <span>OWN</span>
+          <span class="hero-outline">YOUR</span>
+          <span>VIBE<span class="red-dot">.</span></span>
+        </h1>
+
+        <p class="hero-description"
+          data-ar="مش مجرد لبس. دي هويتك وطريقتك في التعبير عن نفسك."
+          data-en="More than clothing. Your identity, your way of expression.">
+          مش مجرد لبس. دي هويتك وطريقتك في التعبير عن نفسك.
+        </p>
+
+        <a href="#shop" class="primary-btn">
+          <span data-ar="اكتشف المجموعة" data-en="EXPLORE COLLECTION">اكتشف المجموعة</span>
+          <span class="btn-arrow">↗</span>
+        </a>
+      </div>
+
+      <div class="hero-side-text">VIBEZ — STREETWEAR CULTURE</div>
+      <div class="hero-bottom">
+        <span>01 / 04</span>
+        <span>VIBESBRAND.EG</span>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee-section" aria-label="VIBEZ slogan">
+      <div class="marquee-track">
+        <span>VIBEZ — OWN YOUR VIBE — VIBEZ — OWN YOUR VIBE —</span>
+        <span>VIBEZ — OWN YOUR VIBE — VIBEZ — OWN YOUR VIBE —</span>
+      </div>
+    </div>
+
+    <!-- CATEGORIES -->
+    <section class="categories-section section-wrap" id="categories">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">01 / COLLECTIONS</p>
+          <h2 data-ar="اختار ستايلك" data-en="FIND YOUR STYLE">اختار ستايلك</h2>
+        </div>
+        <p class="section-note"
+          data-ar="اكتشف مجموعات VIBEZ"
+          data-en="EXPLORE VIBEZ COLLECTIONS">
+          اكتشف مجموعات VIBEZ
+        </p>
+      </div>
+
+      <div class="category-grid" id="categoryGrid">
+        <!-- Categories are loaded from Firebase -->
+        <div class="category-loading">VIBEZ</div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section class="shop-section section-wrap" id="shop">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">02 / THE STORE</p>
+          <h2 data-ar="أحدث المنتجات" data-en="LATEST DROPS">أحدث المنتجات</h2>
+        </div>
+        <a href="#shop" class="text-link">
+          <span data-ar="كل المنتجات" data-en="ALL PRODUCTS">كل المنتجات</span> ↗
+        </a>
+      </div>
+
+      <div class="shop-toolbar">
+        <div class="filter-list" id="categoryFilters">
+          <button class="filter-btn active" data-category="all"
+            data-ar="الكل" data-en="ALL">الكل</button>
+        </div>
+
+        <select id="sortProducts" aria-label="Sort products">
+          <option value="newest">الأحدث</option>
+          <option value="price-low">السعر: من الأقل للأعلى</option>
+          <option value="price-high">السعر: من الأعلى للأقل</option>
+        </select>
+      </div>
+
+      <div class="products-grid" id="productsGrid">
+        <div class="products-loading">
+          <span class="loading-symbol">V.</span>
+          <p>جاري تحميل المجموعة...</p>
+        </div>
+      </div>
+
+      <p class="empty-state" id="emptyProducts" hidden>
+        لا توجد منتجات متاحة حاليًا.
+      </p>
+    </section>
+
+    <!-- BRAND STATEMENT -->
+    <section class="brand-statement" id="about">
+      <div class="statement-content">
+        <p class="section-kicker">03 / OUR IDENTITY</p>
+        <h2>
+          NOT HERE<br>
+          TO <span>BLEND IN.</span>
+        </h2>
+        <p data-ar="VIBEZ مساحة للتعبير عن شخصيتك. اختار اللي يشبهك، والباقي سيبه لأسلوبك."
+           data-en="VIBEZ is a space for self-expression. Wear what feels like you.">
+          VIBEZ مساحة للتعبير عن شخصيتك. اختار اللي يشبهك، والباقي سيبه لأسلوبك.
+        </p>
+        <a href="#shop" class="outline-btn">
+          <span data-ar="تسوق الآن" data-en="SHOP NOW">تسوق الآن</span> ↗
+        </a>
+      </div>
+      <div class="statement-visual">
+        <span class="statement-v">V</span>
+        <span class="statement-caption">VIBEZBRAND.EG</span>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER / CONTACT -->
+    <section class="contact-strip">
+      <div>
+        <p class="section-kicker">STAY CONNECTED</p>
+        <h2 data-ar="خليك قريب من VIBEZ" data-en="STAY CLOSE TO VIBEZ">
+          خليك قريب من VIBEZ
+        </h2>
+      </div>
+      <a href="https://wa.me/201557259858" target="_blank" rel="noopener" class="primary-btn">
+        <span data-ar="تواصل معنا" data-en="CONTACT US">تواصل معنا</span> ↗
+      </a>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a href="#" class="footer-logo">VIBEZ<span>.</span></a>
+        <p>VIBESBRAND.EG</p>
+        <p class="footer-description"
+          data-ar="أسلوبك. هويتك. عالمك."
+          data-en="YOUR STYLE. YOUR IDENTITY. YOUR WORLD.">
+          أسلوبك. هويتك. عالمك.
+        </p>
+      </div>
+
+      <div class="footer-column">
+        <h3 data-ar="روابط سريعة" data-en="QUICK LINKS">روابط سريعة</h3>
+        <a href="#home" data-ar="الرئيسية" data-en="HOME">الرئيسية</a>
+        <a href="#shop" data-ar="المتجر" data-en="SHOP">المتجر</a>
+        <a href="#categories" data-ar="الأقسام" data-en="CATEGORIES">الأقسام</a>
+      </div>
+
+      <div class="footer-column">
+        <h3 data-ar="تابعنا" data-en="FOLLOW US">تابعنا</h3>
+        <a href="https://www.instagram.com/vibezbrand.eg/" target="_blank" rel="noopener">Instagram ↗</a>
+        <a href="https://www.tiktok.com/@vibezbrand.eg" target="_blank" rel="noopener">TikTok ↗</a>
+        <a href="https://www.facebook.com/kimo.da.ana.2025" target="_blank" rel="noopener">Facebook ↗</a>
+      </div>
+
+      <div class="footer-column">
+        <h3 data-ar="خدمة العملاء" data-en="CUSTOMER CARE">خدمة العملاء</h3>
+        <a href="https://wa.me/201557259858" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="tel:01557259858">01557259858</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="currentYear"></span> VIBEZ. ALL RIGHTS RESERVED.</span>
+      <span>MADE FOR YOUR VIBE.</span>
+    </div>
+  </footer>
+
+  <!-- PRODUCT DETAILS MODAL -->
+  <div class="modal-backdrop" id="productModal" aria-hidden="true">
+    <div class="modal-card product-modal-card" role="dialog" aria-modal="true" aria-label="Product details">
+      <button class="modal-close" data-close-modal="productModal" aria-label="Close">×</button>
+      <div class="product-modal-content" id="productModalContent">
+        <!-- Product details are rendered by store.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- CART DRAWER -->
+  <div class="drawer-backdrop" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+    <div class="drawer-header">
+      <div>
+        <p class="section-kicker">YOUR SELECTION</p>
+        <h2 data-ar="سلة التسوق" data-en="YOUR CART">سلة التسوق</h2>
+      </div>
+      <button class="modal-close" id="cartClose" aria-label="Close cart">×</button>
+    </div>
+
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty">
+        <span>V.</span>
+        <p data-ar="سلتك لسه فاضية" data-en="YOUR CART IS EMPTY">سلتك لسه فاضية</p>
+        <a href="#shop" id="continueShopping" class="text-link"
+          data-ar="ابدأ التسوق" data-en="START SHOPPING">ابدأ التسوق</a>
+      </div>
+    </div>
+
+    <div class="cart-footer">
+      <div class="cart-subtotal">
+        <span data-ar="الإجمالي" data-en="SUBTOTAL">الإجمالي</span>
+        <strong id="cartSubtotal">0 EGP</strong>
+      </div>
+      <p class="cart-shipping-note"
+        data-ar="مصاريف الشحن تُحسب عند إتمام الطلب."
+        data-en="Shipping is calculated at checkout.">
+        مصاريف الشحن تُحسب عند إتمام الطلب.
+      </p>
+      <button class="primary-btn checkout-trigger" id="checkoutTrigger" disabled>
+        <span data-ar="إتمام الطلب" data-en="PROCEED TO CHECKOUT">إتمام الطلب</span> ↗
+      </button>
+    </div>
+  </aside>
+
+  <!-- CHECKOUT MODAL -->
+  <div class="modal-backdrop" id="checkoutModal" aria-hidden="true">
+    <div class="modal-card checkout-card" role="dialog" aria-modal="true" aria-label="Checkout">
+      <button class="modal-close" data-close-modal="checkoutModal" aria-label="Close">×</button>
+
+      <div class="checkout-heading">
+        <p class="section-kicker">FINAL STEP</p>
+        <h2 data-ar="بيانات التوصيل" data-en="DELIVERY DETAILS">بيانات التوصيل</h2>
+        <p data-ar="اكتب بياناتك عشان نقدر نجهز طلبك."
+           data-en="Enter your details to place your order.">
+          اكتب بياناتك عشان نقدر نجهز طلبك.
+        </p>
+      </div>
+
+      <form id="checkoutForm">
+        <div class="form-grid">
+          <label class="form-field full-width">
+            <span data-ar="الاسم بالكامل" data-en="FULL NAME">الاسم بالكامل</span>
+            <input type="text" name="customerName" required minlength="3" maxlength="80"
+              autocomplete="name" placeholder="الاسم بالكامل">
+          </label>
+
+          <label class="form-field full-width">
+            <span data-ar="رقم الهاتف" data-en="PHONE NUMBER">رقم الهاتف</span>
+            <input type="tel" name="phone" required maxlength="20"
+              autocomplete="tel" placeholder="01XXXXXXXXX">
+          </label>
+
+          <label class="form-field">
+            <span data-ar="المحافظة" data-en="GOVERNORATE">المحافظة</span>
+            <select name="governorate" id="governorate" required>
+              <option value="">اختر المحافظة</option>
+              <option>القاهرة</option>
+              <option>الجيزة</option>
+              <option>الإسكندرية</option>
+              <option>الشرقية</option>
+              <option>الدقهلية</option>
+              <option>القليوبية</option>
+              <option>الغربية</option>
+              <option>المنوفية</option>
+              <option>البحيرة</option>
+              <option>كفر الشيخ</option>
+              <option>دمياط</option>
+              <option>بورسعيد</option>
+              <option>الإسماعيلية</option>
+              <option>السويس</option>
+              <option>شمال سيناء</option>
+              <option>جنوب سيناء</option>
+              <option>بني سويف</option>
+              <option>الفيوم</option>
+              <option>المنيا</option>
+              <option>أسيوط</option>
+              <option>سوهاج</option>
+              <option>قنا</option>
+              <option>الأقصر</option>
+              <option>أسوان</option>
+              <option>البحر الأحمر</option>
+              <option>الوادي الجديد</option>
+              <option>مطروح</option>
+            </select>
+          </label>
+
+          <label class="form-field">
+            <span data-ar="المدينة / المركز" data-en="CITY / DISTRICT">المدينة / المركز</span>
+            <input type="text" name="city" required maxlength="80" placeholder="المدينة أو المركز">
+          </label>
+
+          <label class="form-field full-width">
+            <span data-ar="المنطقة والعنوان بالتفصيل" data-en="FULL ADDRESS">المنطقة والعنوان بالتفصيل</span>
+            <textarea name="address" required minlength="8" maxlength="400"
+              placeholder="الشارع، رقم العقار، الدور، علامة مميزة..."></textarea>
+          </label>
+
+          <label class="form-field full-width">
+            <span data-ar="ملاحظات إضافية (اختياري)" data-en="ORDER NOTES (OPTIONAL)">ملاحظات إضافية (اختياري)</span>
+            <textarea name="notes" maxlength="300" placeholder="أي تفاصيل إضافية..."></textarea>
+          </label>
+        </div>
+
+        <div class="payment-section">
+          <h3 data-ar="طريقة الدفع" data-en="PAYMENT METHOD">طريقة الدفع</h3>
+          <div id="paymentOptions" class="payment-options">
+            <!-- Payment options are loaded from store settings -->
+          </div>
+        </div>
+
+        <div class="checkout-total">
+          <span data-ar="إجمالي المنتجات" data-en="ITEMS TOTAL">إجمالي المنتجات</span>
+          <strong id="checkoutItemsTotal">0 EGP</strong>
+        </div>
+        <div class="checkout-total">
+          <span data-ar="الشحن" data-en="SHIPPING">الشحن</span>
+          <strong id="checkoutShipping">يحدد لاحقًا</strong>
+        </div>
+        <div class="checkout-total grand-total">
+          <span data-ar="الإجمالي النهائي" data-en="TOTAL">الإجمالي النهائي</span>
+          <strong id="checkoutGrandTotal">0 EGP</strong>
+        </div>
+
+        <p class="checkout-disclaimer"
+          data-ar="سيتم تسجيل الطلب، ثم فتح واتساب برسالة جاهزة لتأكيد إرسالها."
+          data-en="Your order will be recorded, then WhatsApp will open with a message for you to send.">
+          سيتم تسجيل الطلب، ثم فتح واتساب برسالة جاهزة لتأكيد إرسالها.
+        </p>
+
+        <button type="submit" class="primary-btn place-order-btn" id="placeOrderBtn">
+          <span data-ar="تأكيد الطلب" data-en="PLACE ORDER">تأكيد الطلب</span> ↗
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATIONS -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- WHATSAPP FLOATING BUTTON -->
+  <a class="whatsapp-float" href="https://wa.me/201557259858"
+     target="_blank" rel="noopener" aria-label="Contact us on WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20.5 11.8a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.3-4.7a8.5 8.5 0 1 1 16.2-4z"></path>
+      <path d="M8.5 8.3c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.3.1.5-.1.7l-.5.6c-.2.2-.2.4 0 .7.5.9 1.2 1.6 2.1 2.1.3.2.5.2.7 0l.7-.8c.2-.2.4-.3.7-.2l1.5.7c.3.1.4.3.4.5 0 .3-.2 1.1-.7 1.5-.5.5-1.2.7-2 .5-1-.2-2.2-.8-3.5-1.9-1.5-1.3-2.4-2.8-2.7-3.8-.3-.9 0-1.7.4-2.1z"></path>
+    </svg>
+  </a>
+
+  <script type="module" src="store.js"></script>
+</body>
+</html>

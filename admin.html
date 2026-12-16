@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <title>VIBEZ — Admin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-body">
+
+  <section id="loginView" style="max-width:430px;margin:9vh auto;padding:25px">
+    <div class="admin-panel">
+      <h1 style="font:900 30px Montserrat;margin-bottom:8px">
+        VIBEZ<span style="color:#e32636">.</span>
+      </h1>
+      <p style="color:#aaa;margin-bottom:25px">دخول لوحة التحكم</p>
+
+      <form id="loginForm">
+        <div class="admin-field">
+          <label>البريد الإلكتروني</label>
+          <input name="email" type="email" required>
+        </div>
+        <div class="admin-field">
+          <label>كلمة المرور</label>
+          <input name="password" type="password" required>
+        </div>
+        <button class="primary-btn" style="width:100%">تسجيل الدخول</button>
+        <p id="loginError" style="color:#e32636;margin-top:14px"></p>
+      </form>
+    </div>
+  </section>
+
+  <div id="dashboardView" class="admin-layout" hidden>
+    <aside class="admin-sidebar">
+      <h2 style="font:900 25px Montserrat;margin-bottom:30px">
+        VIBEZ<span style="color:#e32636">.</span>
+      </h2>
+
+      <nav style="display:grid;gap:10px">
+        <button class="filter-btn active" data-tab="products">المنتجات</button>
+        <button class="filter-btn" data-tab="categories">الأقسام</button>
+        <button class="filter-btn" data-tab="orders">الطلبات</button>
+        <button class="filter-btn" data-tab="settings">إعدادات المتجر</button>
+        <button class="filter-btn" id="logoutBtn">تسجيل الخروج</button>
+        <a class="filter-btn" href="index.html">عرض المتجر ↗</a>
+      </nav>
+    </aside>
+
+    <main class="admin-main">
+      <header style="display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px">
+        <div>
+          <p class="section-kicker">VIBEZ CONTROL CENTER</p>
+          <h1 id="adminTitle">المنتجات</h1>
+        </div>
+        <button id="addNewBtn" class="primary-btn">إضافة جديد +</button>
+      </header>
+
+      <div id="adminMessage" style="margin-bottom:15px;color:#aaa"></div>
+      <section id="adminContent" class="admin-panel"></section>
+    </main>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script type="module" src="admin.js"></script>
+</body>
+</html>

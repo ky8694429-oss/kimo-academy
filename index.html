@@ -1,0 +1,412 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="VIBEZ — Streetwear made for your vibe.">
+  <title>VIBEZ — Streetwear Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="announcement">
+    <span class="announcement-dot"></span>
+    <p>VIBEZ DROP 01 — اكتشف مجموعتنا الجديدة</p>
+    <span class="announcement-en">NEW DROP / LIMITED PIECES</span>
+  </div>
+
+  <header class="header" id="top">
+    <button class="icon-btn menu-trigger" id="menuOpen" aria-label="فتح القائمة">
+      <svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+    </button>
+
+    <a class="brand" href="#top" aria-label="VIBEZ Home">
+      <span class="brand-mark">V<span class="brand-cat">⌁</span></span>
+      <span class="brand-name">VIBEZ<small>VIBESBRAND.EG</small></span>
+    </a>
+
+    <nav class="desktop-nav">
+      <a href="#home">الرئيسية</a>
+      <a href="#shop">المتجر</a>
+      <a href="#collections">المجموعات</a>
+      <a href="#about">عن VIBEZ</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="searchOpen" aria-label="بحث">
+        <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="7.2"/><path d="m16 16 5 5"/></svg>
+      </button>
+      <button class="icon-btn" id="favoritesOpen" aria-label="المفضلة">
+        <svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.1-8.8 10.1-8.8 10.1S3.2 13.9 3.2 8.8A4.7 4.7 0 0 1 12 6.4a4.7 4.7 0 0 1 8.8 2.4Z"/></svg>
+        <span class="counter" id="favoriteCount">0</span>
+      </button>
+      <button class="icon-btn cart-trigger" id="cartOpen" aria-label="السلة">
+        <svg viewBox="0 0 24 24"><path d="M3 4h2l2.1 11.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.5L22 8H6"/><circle cx="10" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg>
+        <span class="counter" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="search-panel" id="searchPanel">
+    <div class="search-inner">
+      <input id="searchInput" type="search" placeholder="بتدور على إيه؟ ابحث هنا..." autocomplete="off">
+      <button id="searchClose" class="icon-btn" aria-label="إغلاق البحث">×</button>
+    </div>
+  </section>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-grid"></div>
+      <div class="hero-copy">
+        <span class="eyebrow"><i></i> THE NEW STREET CULTURE</span>
+        <h1>NOT JUST<br><span>AN OUTFIT.</span><br>IT'S A VIBE.</h1>
+        <p>مش مجرد لبس. دي طريقتك في التعبير عن نفسك.</p>
+        <div class="hero-buttons">
+          <a class="btn btn-primary" href="#shop">اكتشف المجموعة <span>↗</span></a>
+          <a class="text-link" href="#about">اعرف حكاية VIBEZ</a>
+        </div>
+        <div class="hero-meta">
+          <span>EST. 2026</span><span class="meta-line"></span><span>MADE FOR THE BOLD</span>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <div class="hero-stamp">V<br><span>B</span></div>
+        <div class="hero-image-wrap">
+          <img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1100&q=85" alt="Streetwear fashion editorial">
+          <div class="image-label">VIBEZ / DROP 001</div>
+        </div>
+        <div class="hero-side-text">STREETWEAR — EVERYDAY UNIFORM — STREETWEAR</div>
+        <div class="hero-number">01<span>/</span>06</div>
+      </div>
+
+      <div class="hero-bottom">
+        <span>SCROLL TO EXPLORE</span>
+        <span class="scroll-line"></span>
+        <span>CAIRO, EGYPT</span>
+      </div>
+    </section>
+
+    <section class="ticker" aria-label="VIBEZ slogan">
+      <div class="ticker-track">
+        <span>OWN YOUR VIBE <b>✳</b> NO RULES JUST STYLE <b>✳</b> VIBEZ STREET CULTURE <b>✳</b> OWN YOUR VIBE <b>✳</b> NO RULES JUST STYLE <b>✳</b></span>
+        <span>OWN YOUR VIBE <b>✳</b> NO RULES JUST STYLE <b>✳</b> VIBEZ STREET CULTURE <b>✳</b> OWN YOUR VIBE <b>✳</b> NO RULES JUST STYLE <b>✳</b></span>
+      </div>
+    </section>
+
+    <section class="section categories-section" id="collections">
+      <div class="section-heading">
+        <div><span class="eyebrow">FIND YOUR STYLE</span><h2>اختار <span>ستايلك.</span></h2></div>
+        <a href="#shop" class="text-link">كل المنتجات ↗</a>
+      </div>
+      <div class="category-grid">
+        <a href="#shop" class="category-card category-large" data-category="hoodies">
+          <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85" alt="Hoodies">
+          <div class="category-overlay"><span>01 / COLLECTION</span><h3>HOODIES</h3><b>استكشف المجموعة ↗</b></div>
+        </a>
+        <a href="#shop" class="category-card" data-category="tshirts">
+          <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=85" alt="T-shirts">
+          <div class="category-overlay"><span>02 / COLLECTION</span><h3>T-SHIRTS</h3><b>استكشف ↗</b></div>
+        </a>
+        <a href="#shop" class="category-card" data-category="pants">
+          <img src="https://images.unsplash.com/photo-1511196044526-5cb3bcb7071b?auto=format&fit=crop&w=800&q=85" alt="Pants">
+          <div class="category-overlay"><span>03 / COLLECTION</span><h3>PANTS</h3><b>استكشف ↗</b></div>
+        </a>
+        <a href="#shop" class="category-card" data-category="accessories">
+          <img src="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=800&q=85" alt="Caps and accessories">
+          <div class="category-overlay"><span>04 / COLLECTION</span><h3>ACCESSORIES</h3><b>استكشف ↗</b></div>
+        </a>
+      </div>
+    </section>
+
+    <section class="section shop-section" id="shop">
+      <div class="section-heading shop-heading">
+        <div><span class="eyebrow">CURATED FOR YOU</span><h2>THE <span>DROP.</span></h2><p>قطع مختارة. حضور مختلف. ستايل ملوش نسخة تانية.</p></div>
+        <div class="shop-controls">
+          <div class="filter-list" id="filters">
+            <button class="filter-btn active" data-filter="all">الكل</button>
+            <button class="filter-btn" data-filter="hoodies">هوديز</button>
+            <button class="filter-btn" data-filter="tshirts">تيشيرتات</button>
+            <button class="filter-btn" data-filter="sweatshirts">سويتشيرت</button>
+            <button class="filter-btn" data-filter="pants">بناطيل</button>
+            <button class="filter-btn" data-filter="accessories">إكسسوارات</button>
+          </div>
+          <span class="results-count" id="resultsCount">06 PRODUCTS</span>
+        </div>
+      </div>
+
+      <div class="product-grid" id="productGrid">
+        <article class="product-card" data-id="vb001" data-category="hoodies" data-name="VIBEZ Essential Hoodie" data-price="899" data-image="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85">
+          <div class="product-image">
+            <span class="product-tag">BEST SELLER</span>
+            <button class="favorite-btn" aria-label="إضافة للمفضلة"><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.1-8.8 10.1-8.8 10.1S3.2 13.9 3.2 8.8A4.7 4.7 0 0 1 12 6.4a4.7 4.7 0 0 1 8.8 2.4Z"/></svg></button>
+            <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85" alt="VIBEZ Essential Hoodie">
+            <button class="quick-add">+ أضف للسلة</button>
+          </div>
+          <div class="product-info"><div><h3>VIBEZ Essential Hoodie</h3><p>هودي أساسي — أسود</p></div><strong>899 ج.م</strong></div>
+        </article>
+
+        <article class="product-card" data-id="vb002" data-category="tshirts" data-name="Core Logo Tee" data-price="449" data-image="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85">
+          <div class="product-image">
+            <span class="product-tag tag-new">NEW ARRIVAL</span>
+            <button class="favorite-btn" aria-label="إضافة للمفضلة"><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.1-8.8 10.1-8.8 10.1S3.2 13.9 3.2 8.8A4.7 4.7 0 0 1 12 6.4a4.7 4.7 0 0 1 8.8 2.4Z"/></svg></button>
+            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85" alt="Core Logo Tee">
+            <button class="quick-add">+ أضف للسلة</button>
+          </div>
+          <div class="product-info"><div><h3>Core Logo Tee</h3><p>تيشيرت — أبيض</p></div><strong>449 ج.م</strong></div>
+        </article>
+
+        <article class="product-card product-tall" data-id="vb003" data-category="pants" data-name="Urban Cargo Pants" data-price="749" data-image="https://images.unsplash.com/photo-1511196044526-5cb3bcb7071b?auto=format&fit=crop&w=900&q=85">
+          <div class="product-image">
+            <span class="product-tag">LIMITED</span>
+            <button class="favorite-btn" aria-label="إضافة للمفضلة"><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.1-8.8 10.1-8.8 10.1S3.2 13.9 3.2 8.8A4.7 4.7 0 0 1 12 6.4a4.7 4.7 0 0 1 8.8 2.4Z"/></svg></button>
+            <img src="https://images.unsplash.com/photo-1511196044526-5cb3bcb7071b?auto=format&fit=crop&w=900&q=85" alt="Urban Cargo Pants">
+            <button class="quick-add">+ أضف للسلة</button>
+          </div>
+          <div class="product-info"><div><h3>Urban Cargo Pants</h3><p>كارغو — أسود</p></div><strong>749 ج.م</strong></div>
+        </article>
+
+        <article class="product-card" data-id="vb004" data-category="sweatshirts" data-name="After Hours Sweatshirt" data-price="799" data-image="https://images.unsplash.com/photo-1578681994506-b8f463449011?auto=format&fit=crop&w=900&q=85">
+          <div class="product-image">
+            <button class="favorite-btn" aria-label="إضافة للمفضلة"><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.1-8.8 10.1-8.8 10.1S3.2 13.9 3.2 8.8A4.7 4.7 0 0 1 12 6.4a4.7 4.7 0 0 1 8.8 2.4Z"/></svg></button>
+            <img src="https://images.unsplash.com/photo-1578681994506-b8f463449011?auto=format&fit=crop&w=900&q=85" alt="After Hours Sweatshirt">
+            <button class="quick-add">+ أضف للسلة</button>
+          </div>
+          <div class="product-info"><div><h3>After Hours Sweatshirt</h3><p>سويتشيرت — رمادي</p></div><strong>799 ج.م</strong></div>
+        </article>
+
+        <article class="product-card" data-id="vb005" data-category="accessories" data-name="VIBEZ Classic Cap" data-price="299" data-image="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=900&q=85">
+          <div class="product-image">
+            <span class="product-tag tag-new">NEW</span>
+            <button class="favorite-btn" aria-label="إضافة للمفضلة"><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.1-8.8 10.1-8.8 10.1S3.2 13.9 3.2 8.8A4.7 4.7 0 0 1 12 6.4a4.7 4.7 0 0 1 8.8 2.4Z"/></svg></button>
+            <img src="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=900&q=85" alt="VIBEZ Classic Cap">
+            <button class="quick-add">+ أضف للسلة</button>
+          </div>
+          <div class="product-info"><div><h3>VIBEZ Classic Cap</h3><p>كاب — أسود</p></div><strong>299 ج.م</strong></div>
+        </article>
+
+        <article class="product-card" data-id="vb006" data-category="hoodies" data-name="Oversized Shadow Hoodie" data-price="999" data-image="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=900&q=85">
+          <div class="product-image">
+            <span class="product-tag">VIBEZ PICK</span>
+            <button class="favorite-btn" aria-label="إضافة للمفضلة"><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.1-8.8 10.1-8.8 10.1S3.2 13.9 3.2 8.8A4.7 4.7 0 0 1 12 6.4a4.7 4.7 0 0 1 8.8 2.4Z"/></svg></button>
+            <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=900&q=85" alt="Oversized Shadow Hoodie">
+            <button class="quick-add">+ أضف للسلة</button>
+          </div>
+          <div class="product-info"><div><h3>Oversized Shadow Hoodie</h3><p>أوفر سايز — أسود</p></div><strong>999 ج.م</strong></div>
+        </article>
+      </div>
+      <p class="demo-note">* المنتجات والأسعار المعروضة حاليًا تجريبية وقابلة للتعديل من لوحة الإدارة بعد ربط Firebase.</p>
+      <div class="center-action"><a href="#shop" class="btn btn-outline">استكشف كل المنتجات <span>↗</span></a></div>
+    </section>
+
+    <section class="campaign">
+      <div class="campaign-image">
+        <img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1400&q=85" alt="VIBEZ campaign">
+      </div>
+      <div class="campaign-content">
+        <span class="eyebrow">THIS IS YOUR MOMENT</span>
+        <h2>BREAK<br>THE<br><span>ORDINARY.</span></h2>
+        <p>اختار القطعة اللي شبهك. والباقي سيبه لحضورك.</p>
+        <a href="#shop" class="btn btn-primary">SHOP THE DROP ↗</a>
+        <span class="campaign-index">V / 001 — VIBEZ ORIGINALS</span>
+      </div>
+    </section>
+
+    <section class="section values-section" id="about">
+      <div class="section-heading">
+        <div><span class="eyebrow">MORE THAN CLOTHES</span><h2>THE VIBE <span>IS YOURS.</span></h2></div>
+      </div>
+      <div class="values-grid">
+        <div class="value-card"><span>01</span><h3>YOUR IDENTITY</h3><p>ستايل يعبر عنك من غير ما تحتاج تشرح.</p></div>
+        <div class="value-card"><span>02</span><h3>STREET CULTURE</h3><p>مستوحى من الشارع، معمول للحياة اليومية.</p></div>
+        <div class="value-card"><span>03</span><h3>OWN YOUR VIBE</h3><p>اختياراتك هي اللي بتحدد حضورك.</p></div>
+      </div>
+    </section>
+
+    <section class="newsletter">
+      <div><span class="eyebrow">STAY IN THE LOOP</span><h2>DON'T MISS<br><span>THE NEXT DROP.</span></h2><p>تابعنا عشان تعرف كل جديد من VIBEZ.</p></div>
+      <a href="#social" class="btn btn-primary">تابع VIBEZ ↗</a>
+    </section>
+  </main>
+
+  <footer class="footer" id="social">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand footer-logo" href="#top"><span class="brand-mark">V<span class="brand-cat">⌁</span></span><span class="brand-name">VIBEZ<small>VIBESBRAND.EG</small></span></a>
+        <p>NOT JUST AN OUTFIT. IT'S A VIBE.</p>
+      </div>
+      <div class="footer-links"><h4>EXPLORE</h4><a href="#home">الرئيسية</a><a href="#shop">المتجر</a><a href="#collections">المجموعات</a><a href="#about">عن البراند</a></div>
+      <div class="footer-links"><h4>HELP</h4><a href="#shipping">الشحن والتوصيل</a><a href="#returns">الاستبدال والاسترجاع</a><a href="#payment">طرق الدفع</a><a href="mailto:hello@vibesbrand.eg">تواصل معنا</a></div>
+      <div class="footer-links"><h4>FOLLOW THE VIBE</h4><a href="#" target="_blank" rel="noopener">Instagram ↗</a><a href="#" target="_blank" rel="noopener">TikTok ↗</a><a href="#" target="_blank" rel="noopener">Facebook ↗</a><a href="#" target="_blank" rel="noopener">WhatsApp ↗</a></div>
+    </div>
+    <div class="payment-strip" id="payment">
+      <span>PAYMENT OPTIONS</span>
+      <div class="payment-logos"><b>VISA</b><b>mastercard</b><b>vodafone cash</b><b>INSTAPAY</b><b>CASH ON DELIVERY</b></div>
+      <small>طرق الدفع الفعلية وتفاصيل التحويل هتتحدد من إعدادات المتجر.</small>
+    </div>
+    <div class="footer-bottom"><span>© 2026 VIBEZ. ALL RIGHTS RESERVED.</span><span>DESIGNED FOR THE BOLD.</span><a href="#top">BACK TO TOP ↑</a></div>
+  </footer>
+
+  <!-- Side navigation -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="side-drawer nav-drawer" id="navDrawer">
+    <div class="drawer-head"><span class="drawer-title">MENU<span>.</span></span><button class="icon-btn drawer-close" aria-label="إغلاق">×</button></div>
+    <nav class="drawer-nav">
+      <a href="#home">01 <span>الرئيسية</span> ↗</a>
+      <a href="#shop">02 <span>المتجر</span> ↗</a>
+      <a href="#collections">03 <span>المجموعات</span> ↗</a>
+      <a href="#about">04 <span>عن VIBEZ</span> ↗</a>
+      <a href="#social">05 <span>تواصل معنا</span> ↗</a>
+    </nav>
+    <div class="drawer-foot">VIBEZ — OWN YOUR VIBE.</div>
+  </aside>
+
+  <!-- Cart -->
+  <aside class="side-drawer cart-drawer" id="cartDrawer">
+    <div class="drawer-head"><span class="drawer-title">YOUR BAG<span>.</span></span><button class="icon-btn drawer-close" aria-label="إغلاق">×</button></div>
+    <div class="cart-items" id="cartItems"><div class="empty-state">لسه مفيش منتجات في السلة.<br>ابدأ اختار القطع اللي عجبتك.</div></div>
+    <div class="cart-bottom"><div class="cart-total"><span>الإجمالي المبدئي</span><strong id="cartTotal">0 ج.م</strong></div><button class="btn btn-primary checkout-btn" id="checkoutBtn">إتمام الطلب ↗</button><small>الشحن وطريقة الدفع يتم تحديدهما عند إتمام الطلب.</small></div>
+  </aside>
+
+  <aside class="side-drawer favorites-drawer" id="favoritesDrawer">
+    <div class="drawer-head"><span class="drawer-title">WISHLIST<span>.</span></span><button class="icon-btn drawer-close" aria-label="إغلاق">×</button></div>
+    <div id="favoriteItems" class="cart-items"><div class="empty-state">قائمة المفضلة فارغة حاليًا.</div></div>
+  </aside>
+
+  <div class="toast" id="toast">تمت الإضافة بنجاح</div>
+  <button class="back-top" id="backTop" aria-label="العودة للأعلى">↑</button>
+
+  <script>
+    (() => {
+      const $ = (s, root=document) => root.querySelector(s);
+      const $$ = (s, root=document) => [...root.querySelectorAll(s)];
+      const overlay = $("#overlay");
+      const drawers = [$("#navDrawer"), $("#cartDrawer"), $("#favoritesDrawer")];
+      const closeAll = () => {
+        drawers.forEach(d => d.classList.remove("open"));
+        overlay.classList.remove("show");
+        document.body.classList.remove("locked");
+      };
+      const openDrawer = drawer => {
+        closeAll();
+        drawer.classList.add("open");
+        overlay.classList.add("show");
+        document.body.classList.add("locked");
+      };
+      $("#menuOpen").addEventListener("click", () => openDrawer($("#navDrawer")));
+      $("#cartOpen").addEventListener("click", () => openDrawer($("#cartDrawer")));
+      $("#favoritesOpen").addEventListener("click", () => openDrawer($("#favoritesDrawer")));
+      $$(".drawer-close").forEach(b => b.addEventListener("click", closeAll));
+      overlay.addEventListener("click", closeAll);
+      $$(".drawer-nav a").forEach(a => a.addEventListener("click", closeAll));
+
+      $("#searchOpen").addEventListener("click", () => {
+        $("#searchPanel").classList.add("show");
+        $("#searchInput").focus();
+      });
+      $("#searchClose").addEventListener("click", () => $("#searchPanel").classList.remove("show"));
+      $("#searchInput").addEventListener("input", e => {
+        const q = e.target.value.trim().toLowerCase();
+        $$(".product-card").forEach(card => {
+          card.hidden = !card.dataset.name.toLowerCase().includes(q);
+        });
+      });
+
+      let cart = [];
+      let favorites = [];
+      const money = n => `${Number(n).toLocaleString("en-US")} ج.م`;
+      const cards = () => $$(".product-card");
+      const productFrom = card => ({
+        id: card.dataset.id, name: card.dataset.name,
+        price: Number(card.dataset.price), image: card.dataset.image
+      });
+
+      function updateCart() {
+        $("#cartCount").textContent = cart.reduce((s,p) => s+p.qty, 0);
+        $("#cartTotal").textContent = money(cart.reduce((s,p) => s+p.price*p.qty, 0));
+        $("#cartItems").innerHTML = cart.length ? cart.map(p => `
+          <div class="cart-item">
+            <img src="${p.image}" alt="">
+            <div class="cart-item-info"><b>${p.name}</b><span>${money(p.price)}</span>
+              <div class="qty-control"><button data-minus="${p.id}">−</button><span>${p.qty}</span><button data-plus="${p.id}">+</button></div>
+            </div>
+            <button class="remove-item" data-remove="${p.id}" aria-label="حذف">×</button>
+          </div>`).join("") : '<div class="empty-state">لسه مفيش منتجات في السلة.<br>ابدأ اختار القطع اللي عجبتك.</div>';
+      }
+      function updateFavorites() {
+        $("#favoriteCount").textContent = favorites.length;
+        $("#favoriteItems").innerHTML = favorites.length ? favorites.map(p => `
+          <div class="cart-item"><img src="${p.image}" alt=""><div class="cart-item-info"><b>${p.name}</b><span>${money(p.price)}</span><button class="mini-add" data-fav-add="${p.id}">أضف للسلة</button></div><button class="remove-item" data-fav-remove="${p.id}">×</button></div>`).join("") : '<div class="empty-state">قائمة المفضلة فارغة حاليًا.</div>';
+        $$(".product-card").forEach(card => {
+          const active = favorites.some(p => p.id === card.dataset.id);
+          card.querySelector(".favorite-btn").classList.toggle("is-favorite", active);
+        });
+      }
+      function addToCart(p) {
+        const found = cart.find(x => x.id === p.id);
+        found ? found.qty++ : cart.push({...p, qty:1});
+        updateCart(); showToast("اتضاف للسلة بنجاح");
+      }
+      let toastTimer;
+      function showToast(message) {
+        $("#toast").textContent = message;
+        $("#toast").classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => $("#toast").classList.remove("show"), 2200);
+      }
+      document.addEventListener("click", e => {
+        const card = e.target.closest(".product-card");
+        if (e.target.closest(".quick-add") && card) addToCart(productFrom(card));
+        if (e.target.closest(".favorite-btn") && card) {
+          const p = productFrom(card);
+          favorites.some(x => x.id === p.id)
+            ? favorites = favorites.filter(x => x.id !== p.id)
+            : favorites.push(p);
+          updateFavorites(); showToast("تم تحديث المفضلة");
+        }
+        const plus = e.target.closest("[data-plus]");
+        const minus = e.target.closest("[data-minus]");
+        const remove = e.target.closest("[data-remove]");
+        const favRemove = e.target.closest("[data-fav-remove]");
+        const favAdd = e.target.closest("[data-fav-add]");
+        if (plus) { const p=cart.find(x=>x.id===plus.dataset.plus); if(p)p.qty++; updateCart(); }
+        if (minus) { const p=cart.find(x=>x.id===minus.dataset.minus); if(p)p.qty--; cart=cart.filter(x=>x.qty>0); updateCart(); }
+        if (remove) { cart=cart.filter(x=>x.id!==remove.dataset.remove); updateCart(); }
+        if (favRemove) { favorites=favorites.filter(x=>x.id!==favRemove.dataset.favRemove); updateFavorites(); }
+        if (favAdd) { const p=favorites.find(x=>x.id===favAdd.dataset.favAdd); if(p)addToCart(p); }
+      });
+
+      $("#filters").addEventListener("click", e => {
+        const btn = e.target.closest("[data-filter]");
+        if (!btn) return;
+        $$(".filter-btn").forEach(b => b.classList.toggle("active", b===btn));
+        const filter = btn.dataset.filter;
+        let count=0;
+        cards().forEach(card => {
+          const visible = filter==="all" || card.dataset.category===filter;
+          card.hidden = !visible;
+          if(visible)count++;
+        });
+        $("#resultsCount").textContent = `${String(count).padStart(2,"0")} PRODUCTS`;
+      });
+      $$(".category-card").forEach(card => card.addEventListener("click", () => {
+        const category = card.dataset.category;
+        const btn = $(`.filter-btn[data-filter="${category}"]`);
+        if(btn) btn.click();
+      }));
+      $("#checkoutBtn").addEventListener("click", () => {
+        if(!cart.length) return showToast("السلة فارغة، اختار منتجات الأول");
+        showToast("صفحة إتمام الطلب هتتربط في المرحلة التالية");
+      });
+      $("#backTop").addEventListener("click", () => window.scrollTo({top:0, behavior:"smooth"}));
+      window.addEventListener("scroll", () => $("#backTop").classList.toggle("visible", window.scrollY>500));
+      updateCart(); updateFavorites();
+    })();
+  </script>
+</body>
+</html>

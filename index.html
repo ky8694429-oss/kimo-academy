@@ -2,18 +2,50 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
   <meta name="theme-color" content="#090909">
-  <meta name="description" content="VIBEZ — Streetwear made for your vibe.">
-  <title>VIBEZ — Streetwear Store</title>
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="description" content="VIBEZ BRAND (@vibezbrand.eg) — متجر ستريت وير في مصر: هوديز، تيشيرتات أوفر سايز، بناطيل وايد ليج وبالون، طباعة DTF، شحن لكل المحافظات.">
+  <meta name="keywords" content="VIBEZ, Vibez Brand, vibezbrand.eg, ستريت وير, streetwear egypt, hoodies egypt, oversized tshirts, cargo pants, balloon pants, wide leg pants, DTF printing, ملابس شبابية مصر, هوديز القاهرة, هوديز الشرقية, ابو حماد, براند مصري, rap streetwear, hip hop clothes egypt, vibez drop, براند فيبز, ملابس كاجوال, سويتشيرت, كابات, استريت وير مصر, 2026 streetwear">
+  <meta property="og:title" content="VIBEZ BRAND — Streetwear Store Egypt">
+  <meta property="og:description" content="NOT JUST AN OUTFIT. IT'S A VIBE. هوديز، تيشيرتات، بناطيل، وطباعة DTF في مصر.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_EG">
+  <title>VIBEZ BRAND — Streetwear Store Egypt</title>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ClothingStore",
+    "name": "VIBEZ BRAND",
+    "alternateName": ["Vibez", "vibezbrand.eg"],
+    "areaServed": "EG",
+    "currenciesAccepted": "EGP",
+    "sameAs": [
+      "https://www.instagram.com/vibezbrand.eg?knvt=MXVpbzl4NGo2Z2RqNw==",
+      "https://www.tiktok.com/@vibezbrand.eg?_r=1&_t=ZS-9CZz2ewLbQk",
+      "https://www.facebook.com/share/1AD5sgjz1F/?mibextid=wwXIfr"
+    ]
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="stylesheet" href="css/style.css">
   <style>
-    /* إضافات متوافقة مع css/style.css بدون كسر التصميم الأساسي */
-    html { scroll-behavior: smooth; }
+    html, body {
+      scroll-behavior: smooth;
+      touch-action: manipulation;
+      -webkit-text-size-adjust: 100%;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    input, textarea, select {
+      user-select: text;
+      -webkit-user-select: text;
+    }
 
     .vb-social-apps {
       display: grid;
@@ -155,7 +187,7 @@
     .vb-modal-bg.open { display: flex; }
     .vb-modal {
       width: 100%;
-      max-width: 680px;
+      max-width: 700px;
       max-height: 90vh;
       overflow-y: auto;
       background: #111318;
@@ -452,19 +484,19 @@
       <div class="footer-links">
         <h4>FOLLOW THE VIBE</h4>
         <div class="vb-social-apps">
-          <a class="vb-app-tile" id="linkInstagram" href="https://instagram.com" target="_blank" rel="noopener">
+          <a class="vb-app-tile" id="linkInstagram" href="https://www.instagram.com/vibezbrand.eg?knvt=MXVpbzl4NGo2Z2RqNw==" target="_blank" rel="noopener">
             <span class="vb-app-icon vb-app-ig"><i class="fab fa-instagram"></i></span>
             <span>Instagram</span>
           </a>
-          <a class="vb-app-tile" id="linkTiktok" href="https://tiktok.com" target="_blank" rel="noopener">
+          <a class="vb-app-tile" id="linkTiktok" href="https://www.tiktok.com/@vibezbrand.eg?_r=1&_t=ZS-9CZz2ewLbQk" target="_blank" rel="noopener">
             <span class="vb-app-icon vb-app-tt"><i class="fab fa-tiktok"></i></span>
             <span>TikTok</span>
           </a>
-          <a class="vb-app-tile" id="linkFacebook" href="https://facebook.com" target="_blank" rel="noopener">
+          <a class="vb-app-tile" id="linkFacebook" href="https://www.facebook.com/share/1AD5sgjz1F/?mibextid=wwXIfr" target="_blank" rel="noopener">
             <span class="vb-app-icon vb-app-fb"><i class="fab fa-facebook-f"></i></span>
             <span>Facebook</span>
           </a>
-          <a class="vb-app-tile" id="linkWhatsapp" href="https://wa.me/201000000000" target="_blank" rel="noopener">
+          <a class="vb-app-tile" id="linkWhatsapp" href="https://wa.me/201557259858" target="_blank" rel="noopener">
             <span class="vb-app-icon vb-app-wa"><i class="fab fa-whatsapp"></i></span>
             <span>WhatsApp</span>
           </a>
@@ -479,7 +511,6 @@
     <div class="footer-bottom"><span>© 2026 VIBEZ. ALL RIGHTS RESERVED.</span><span>DESIGNED FOR THE BOLD.</span><a href="#top">BACK TO TOP ↑</a></div>
   </footer>
 
-  <!-- Side navigation -->
   <div class="overlay" id="overlay"></div>
   <aside class="side-drawer nav-drawer" id="navDrawer">
     <div class="drawer-head"><span class="drawer-title">MENU<span>.</span></span><button class="icon-btn drawer-close" aria-label="إغلاق">×</button></div>
@@ -493,7 +524,6 @@
     <div class="drawer-foot">VIBEZ — OWN YOUR VIBE.</div>
   </aside>
 
-  <!-- Cart -->
   <aside class="side-drawer cart-drawer" id="cartDrawer">
     <div class="drawer-head"><span class="drawer-title">YOUR BAG<span>.</span></span><button class="icon-btn drawer-close" aria-label="إغلاق">×</button></div>
     <div class="cart-items" id="cartItems"><div class="empty-state">لسه مفيش منتجات في السلة.<br>ابدأ اختار القطع اللي عجبتك.</div></div>
@@ -505,7 +535,6 @@
     <div id="favoriteItems" class="cart-items"><div class="empty-state">قائمة المفضلة فارغة حاليًا.</div></div>
   </aside>
 
-  <!-- Checkout WhatsApp Modal -->
   <div class="vb-modal-bg" id="checkoutModal">
     <div class="vb-modal" style="max-width:480px;">
       <div class="vb-modal-head">
@@ -548,7 +577,6 @@
     </div>
   </div>
 
-  <!-- Admin Gate Modal -->
   <div class="vb-modal-bg" id="adminGateModal">
     <div class="vb-modal" style="max-width:380px;">
       <div class="vb-modal-head">
@@ -563,7 +591,6 @@
     </div>
   </div>
 
-  <!-- Admin Dashboard Modal -->
   <div class="vb-modal-bg" id="adminPanelModal">
     <div class="vb-modal">
       <div class="vb-modal-head">
@@ -574,9 +601,9 @@
         </div>
       </div>
 
-      <div class="vb-tabs">
-        <button class="vb-tab active" data-tab="tabProducts">المنتجات</button>
-        <button class="vb-tab" data-tab="tabSettings">هوية البراند والروابط</button>
+      <div class="vb-tabs" role="tablist">
+        <button type="button" class="vb-tab active" data-tab="tabProducts">المنتجات</button>
+        <button type="button" class="vb-tab" data-tab="tabSettings">هوية البراند والروابط</button>
       </div>
 
       <div id="tabProducts">
@@ -622,16 +649,20 @@
           <input type="text" id="pSubtitle" placeholder="قطن تقيل — طباعة DTF">
         </div>
         <div class="vb-field">
-          <label>رفع صورة مجاني (Cloudinary Preset) أو لصق رابط مباشر</label>
+          <label>رفع صورة (Cloudinary / ImgBB) أو لصق رابط مباشر</label>
           <div class="vb-grid-2">
+            <select id="uploadProvider">
+              <option value="cloudinary">Cloudinary (مجاني بـ Preset)</option>
+              <option value="imgbb">ImgBB (مفتاح API مجاني)</option>
+            </select>
             <input type="file" id="pImageFile" accept="image/*">
-            <input type="url" id="pImageUrl" placeholder="https://... رابط الصورة">
           </div>
+          <input type="url" id="pImageUrl" style="margin-top:8px;" placeholder="https://... رابط الصورة المباشر">
           <small id="pUploadStatus" style="color:#f59e0b;"></small>
         </div>
         <div class="vb-row-actions">
-          <button class="btn btn-primary" id="saveProductBtn">حفظ المنتج</button>
-          <button class="vb-mini-btn" id="resetProductBtn">تفريغ النموذج</button>
+          <button type="button" class="btn btn-primary" id="saveProductBtn">حفظ المنتج</button>
+          <button type="button" class="vb-mini-btn" id="resetProductBtn">تفريغ النموذج</button>
         </div>
         <hr style="border:0;border-top:1px solid rgba(255,255,255,0.1);margin:16px 0;">
         <div id="adminProductsList"></div>
@@ -650,7 +681,7 @@
         </div>
         <div class="vb-grid-2">
           <div class="vb-field">
-            <label>رقم واتساب استقبال الطلبات (مثال: 2010xxxxxxxx)</label>
+            <label>رقم واتساب استقبال الطلبات</label>
             <input type="text" id="sWhatsappPhone">
           </div>
           <div class="vb-field">
@@ -698,17 +729,17 @@
             <input type="text" id="sReturns">
           </div>
         </div>
-        <button class="btn btn-primary" id="saveSettingsBtn">حفظ إعدادات البراند</button>
+        <button type="button" class="btn btn-primary" id="saveSettingsBtn">حفظ إعدادات البراند</button>
       </div>
     </div>
   </div>
 
-  <button class="vb-admin-trigger" id="adminTriggerBtn" aria-label="إدارة البراند" title="إدارة البراند">
+  <button type="button" class="vb-admin-trigger" id="adminTriggerBtn" aria-label="إدارة البراند" title="إدارة البراند">
     <i class="fa-solid fa-sliders"></i>
   </button>
 
   <div class="toast" id="toast">تمت الإضافة بنجاح</div>
-  <button class="back-top" id="backTop" aria-label="العودة للأعلى">↑</button>
+  <button type="button" class="back-top" id="backTop" aria-label="العودة للأعلى">↑</button>
 
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
@@ -718,6 +749,7 @@
       const ADMIN_PASSCODE = "175098";
       const CLOUDINARY_CLOUD_NAME = "demo";
       const CLOUDINARY_UPLOAD_PRESET = "ml_default";
+      const IMGBB_API_KEY = ""; // ضع مفتاح ImgBB المجاني هنا لو اخترت ImgBB
 
       const firebaseConfig = {
         apiKey: "AIzaSyCzddbE_g5qsqTh7lQRDqh0Gmo28Seyr08",
@@ -751,6 +783,16 @@
       overlay.addEventListener("click", closeAll);
       $$(".drawer-nav a").forEach(a => a.addEventListener("click", closeAll));
 
+      // منع الزوم بـ pinch/wheel ومنع النسخ خارج الحقول
+      document.addEventListener("gesturestart", e => e.preventDefault(), { passive: false });
+      document.addEventListener("wheel", e => { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
+      document.addEventListener("contextmenu", e => {
+        if (!e.target.closest("input, textarea, select")) e.preventDefault();
+      });
+      document.addEventListener("copy", e => {
+        if (!e.target.closest("input, textarea, select")) e.preventDefault();
+      });
+
       $("#searchOpen").addEventListener("click", () => {
         $("#searchPanel").classList.add("show");
         $("#searchInput").focus();
@@ -767,17 +809,25 @@
       let dbProducts = {};
       let isAdminUnlocked = sessionStorage.getItem("vibez_admin_unlocked") === "1";
       let currentFilter = "all";
+      let activeAdminTab = "tabProducts";
+
+      const normalizePhone = p => {
+        const digits = String(p || "").replace(/\D/g, "");
+        if (!digits) return "201557259858";
+        if (digits.startsWith("01") && digits.length === 11) return "2" + digits;
+        return digits;
+      };
 
       const defaultSettings = {
         announcement: "VIBEZ DROP 01 — اكتشف مجموعتنا الجديدة",
         announcementEn: "NEW DROP / LIMITED PIECES",
-        whatsappPhone: "201000000000",
+        whatsappPhone: "201557259858",
         email: "hello@vibesbrand.eg",
         logoUrl: "",
         hours: "الشحن والتواصل: يومياً من 12 ظهراً حتى 11 مساءً",
-        instagram: "https://instagram.com",
-        tiktok: "https://tiktok.com",
-        facebook: "https://facebook.com",
+        instagram: "https://www.instagram.com/vibezbrand.eg?knvt=MXVpbzl4NGo2Z2RqNw==",
+        tiktok: "https://www.tiktok.com/@vibezbrand.eg?_r=1&_t=ZS-9CZz2ewLbQk",
+        facebook: "https://www.facebook.com/share/1AD5sgjz1F/?mibextid=wwXIfr",
         paymentNote: "طرق الدفع الفعلية وتفاصيل التحويل هتتحدد من إعدادات المتجر.",
         shipping: "الشحن خلال 2 إلى 5 أيام عمل لجميع المحافظات.",
         returns: "الاستبدال متاح خلال 14 يوماً بحالة المصنع."
@@ -796,7 +846,6 @@
         toastTimer = setTimeout(() => $("#toast").classList.remove("show"), 2400);
       }
 
-      // ظهور تدريجي سلس للمنتجات
       const revealObserver = new IntersectionObserver(entries => {
         entries.forEach((entry, idx) => {
           if (entry.isIntersecting) {
@@ -823,9 +872,7 @@
         $("#linkInstagram").href = storeSettings.instagram;
         $("#linkTiktok").href = storeSettings.tiktok;
         $("#linkFacebook").href = storeSettings.facebook;
-
-        const cleanWa = String(storeSettings.whatsappPhone || "").replace(/\D/g, "");
-        $("#linkWhatsapp").href = cleanWa ? `https://wa.me/${cleanWa}` : "https://wa.me/";
+        $("#linkWhatsapp").href = `https://wa.me/${normalizePhone(storeSettings.whatsappPhone)}`;
 
         const logoImg = $("#brandLogoImg");
         const logoText = $("#brandMarkText");
@@ -883,9 +930,9 @@
             </div>
             ${isAdminUnlocked ? `
               <div class="vb-admin-actions" style="padding:0 12px 12px;">
-                <button class="vb-mini-btn pin" data-admin-pin="${escapeHtml(id)}">${p.isPinned ? "إلغاء التثبيت" : "تثبيت"}</button>
-                <button class="vb-mini-btn" data-admin-edit="${escapeHtml(id)}">تعديل</button>
-                <button class="vb-mini-btn del" data-admin-del="${escapeHtml(id)}">حذف</button>
+                <button type="button" class="vb-mini-btn pin" data-admin-pin="${escapeHtml(id)}">${p.isPinned ? "إلغاء التثبيت" : "تثبيت"}</button>
+                <button type="button" class="vb-mini-btn" data-admin-edit="${escapeHtml(id)}">تعديل</button>
+                <button type="button" class="vb-mini-btn del" data-admin-del="${escapeHtml(id)}">حذف</button>
               </div>` : ""}
           </article>`;
       }
@@ -976,7 +1023,6 @@
         $("#resultsCount").textContent = `${String(count).padStart(2, "0")} PRODUCTS`;
       }
 
-      // Firebase Realtime Database (معزول تحت vibez_brand)
       let productsRef = null;
       let settingsRef = null;
       try {
@@ -1047,7 +1093,6 @@
         if (btn) btn.click();
       }));
 
-      // إتمام الطلب عبر واتساب
       $("#checkoutBtn").addEventListener("click", () => {
         if (!cart.length) return showToast("السلة فارغة، اختار منتجات الأول");
         closeAll();
@@ -1057,9 +1102,7 @@
 
       $("#checkoutForm").addEventListener("submit", e => {
         e.preventDefault();
-        const phoneTarget = String(storeSettings.whatsappPhone || "").replace(/\D/g, "");
-        if (!phoneTarget) return showToast("رقم الواتساب غير مضبوط في الإدارة");
-
+        const phoneTarget = normalizePhone(storeSettings.whatsappPhone);
         const name = $("#coName").value.trim();
         const phone = $("#coPhone").value.trim();
         const gov = $("#coGov").value.trim();
@@ -1093,10 +1136,17 @@
         window.open(waUrl, "_blank", "noopener");
       });
 
-      // لوحة الإدارة
+      function switchAdminTab(tabId) {
+        activeAdminTab = tabId;
+        $$(".vb-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+        $("#tabProducts").style.display = tabId === "tabProducts" ? "block" : "none";
+        $("#tabSettings").style.display = tabId === "tabSettings" ? "block" : "none";
+      }
+
       $("#adminTriggerBtn").addEventListener("click", () => {
         if (isAdminUnlocked) {
           renderAdminProductsList();
+          switchAdminTab(activeAdminTab);
           $("#adminPanelModal").classList.add("open");
         } else {
           $("#adminPassInput").value = "";
@@ -1112,6 +1162,7 @@
           sessionStorage.setItem("vibez_admin_unlocked", "1");
           $("#adminGateModal").classList.remove("open");
           renderFirebaseProducts();
+          switchAdminTab("tabProducts");
           $("#adminPanelModal").classList.add("open");
           showToast("تم فتح لوحة الإدارة");
         } else {
@@ -1128,11 +1179,7 @@
       });
 
       $$(".vb-tab").forEach(tabBtn => {
-        tabBtn.addEventListener("click", () => {
-          $$(".vb-tab").forEach(b => b.classList.toggle("active", b === tabBtn));
-          $("#tabProducts").style.display = tabBtn.dataset.tab === "tabProducts" ? "block" : "none";
-          $("#tabSettings").style.display = tabBtn.dataset.tab === "tabSettings" ? "block" : "none";
-        });
+        tabBtn.addEventListener("click", () => switchAdminTab(tabBtn.dataset.tab));
       });
 
       function resetProductForm() {
@@ -1162,7 +1209,7 @@
         $("#pSubtitle").value = p.subtitle || "";
         $("#pImageUrl").value = p.image || "";
         $("#pUploadStatus").textContent = "وضع التعديل نشط";
-        $$(".vb-tab")[0].click();
+        switchAdminTab("tabProducts");
         $("#adminPanelModal").classList.add("open");
       }
 
@@ -1171,24 +1218,48 @@
       $("#pImageFile").addEventListener("change", async e => {
         const file = e.target.files?.[0];
         if (!file) return;
-        $("#pUploadStatus").textContent = "جاري رفع الصورة مجاناً...";
-        const fd = new FormData();
-        fd.append("file", file);
-        fd.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+        const provider = $("#uploadProvider").value;
+        $("#pUploadStatus").textContent = "جاري رفع الصورة...";
+
         try {
-          const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`, {
-            method: "POST",
-            body: fd
-          });
-          const data = await res.json();
-          if (data.secure_url) {
-            $("#pImageUrl").value = data.secure_url;
-            $("#pUploadStatus").textContent = "تم رفع الصورة وحفظ رابطها ✓";
+          if (provider === "imgbb") {
+            if (!IMGBB_API_KEY) {
+              $("#pUploadStatus").textContent = "أضف IMGBB_API_KEY أو استخدم رابط مباشر";
+              return;
+            }
+            const base64 = await new Promise((resolve, reject) => {
+              const reader = new FileReader();
+              reader.onload = () => resolve(String(reader.result).split(",")[1] || "");
+              reader.onerror = reject;
+              reader.readAsDataURL(file);
+            });
+            const body = new URLSearchParams({ key: IMGBB_API_KEY, image: base64 });
+            const res = await fetch("https://api.imgbb.com/1/upload", { method: "POST", body });
+            const data = await res.json();
+            if (data?.data?.url) {
+              $("#pImageUrl").value = data.data.url;
+              $("#pUploadStatus").textContent = "تم الرفع عبر ImgBB ✓";
+            } else {
+              $("#pUploadStatus").textContent = "تعذر الرفع عبر ImgBB";
+            }
           } else {
-            $("#pUploadStatus").textContent = "تعذر الرفع — يمكنك لصق رابط صورة مباشر";
+            const fd = new FormData();
+            fd.append("file", file);
+            fd.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+            const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`, {
+              method: "POST",
+              body: fd
+            });
+            const data = await res.json();
+            if (data.secure_url) {
+              $("#pImageUrl").value = data.secure_url;
+              $("#pUploadStatus").textContent = "تم الرفع عبر Cloudinary ✓";
+            } else {
+              $("#pUploadStatus").textContent = "تعذر الرفع — الصق رابط صورة مباشر";
+            }
           }
         } catch {
-          $("#pUploadStatus").textContent = "تعذر الرفع — يمكنك لصق رابط صورة مباشر";
+          $("#pUploadStatus").textContent = "تعذر الرفع — الصق رابط صورة مباشر";
         }
       });
 
@@ -1235,8 +1306,8 @@
               <div style="color:#94a3b8;font-size:12px;">${money(p.price)} • ${escapeHtml(p.category || "")} ${p.isPinned ? "• مثبت" : ""}</div>
             </div>
             <div style="display:flex;gap:6px;">
-              <button class="vb-mini-btn" data-admin-edit="${escapeHtml(id)}">تعديل</button>
-              <button class="vb-mini-btn del" data-admin-del="${escapeHtml(id)}">حذف</button>
+              <button type="button" class="vb-mini-btn" data-admin-edit="${escapeHtml(id)}">تعديل</button>
+              <button type="button" class="vb-mini-btn del" data-admin-del="${escapeHtml(id)}">حذف</button>
             </div>
           </div>`).join("");
       }
@@ -1246,7 +1317,7 @@
         const nextCfg = {
           announcement: $("#sAnnouncement").value.trim() || defaultSettings.announcement,
           announcementEn: $("#sAnnouncementEn").value.trim() || defaultSettings.announcementEn,
-          whatsappPhone: $("#sWhatsappPhone").value.trim() || defaultSettings.whatsappPhone,
+          whatsappPhone: normalizePhone($("#sWhatsappPhone").value),
           email: $("#sEmail").value.trim() || defaultSettings.email,
           logoUrl: $("#sLogoUrl").value.trim(),
           hours: $("#sHours").value.trim() || defaultSettings.hours,

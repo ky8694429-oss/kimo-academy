@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -10,14 +9,221 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* إضافات متوافقة مع css/style.css بدون كسر التصميم الأساسي */
+    html { scroll-behavior: smooth; }
+
+    .vb-social-apps {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .vb-app-tile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #fff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+    .vb-app-tile:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.09);
+    }
+    .vb-app-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .vb-app-ig { background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af); }
+    .vb-app-tt { background: #111827; border: 1px solid rgba(255,255,255,0.2); }
+    .vb-app-fb { background: #1877f2; }
+    .vb-app-wa { background: #22c55e; color: #052e16; }
+
+    .product-card {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+    }
+    .product-card.vb-reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .product-card.is-pinned {
+      border-color: #f59e0b;
+    }
+    .vb-price-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+    }
+    .vb-old-price {
+      font-size: 12px;
+      color: #9ca3af;
+      text-decoration: line-through;
+    }
+    .vb-sale-badge {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #f59e0b;
+      color: #090909;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .vb-size-select {
+      margin-top: 8px;
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(12,12,12,0.9);
+      color: #fff;
+      font-family: inherit;
+      font-size: 12px;
+    }
+    .vb-admin-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .vb-mini-btn {
+      flex: 1;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .vb-mini-btn.pin { background: #f59e0b; color: #090909; border-color: #f59e0b; }
+    .vb-mini-btn.del { background: #dc2626; border-color: #dc2626; }
+
+    .vb-admin-trigger {
+      position: fixed;
+      left: 16px;
+      bottom: 16px;
+      z-index: 990;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(15,15,15,0.9);
+      color: #fff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .vb-admin-trigger:hover { transform: scale(1.08); border-color: #f59e0b; }
+
+    .vb-modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(0,0,0,0.82);
+      backdrop-filter: blur(6px);
+    }
+    .vb-modal-bg.open { display: flex; }
+    .vb-modal {
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #111318;
+      color: #f3f4f6;
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 24px 70px rgba(0,0,0,0.65);
+    }
+    .vb-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding-bottom: 12px;
+    }
+    .vb-modal-head h3 { margin: 0; font-size: 18px; }
+    .vb-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .vb-tab {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.04);
+      color: #fff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .vb-tab.active { background: #f59e0b; color: #090909; border-color: #f59e0b; }
+    .vb-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .vb-field { margin-bottom: 12px; }
+    .vb-field label { display: block; font-size: 12px; color: #cbd5e1; margin-bottom: 5px; font-weight: 700; }
+    .vb-field input, .vb-field select, .vb-field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: #090b0f;
+      color: #fff;
+      font-family: inherit;
+      font-size: 13px;
+    }
+    .vb-row-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .vb-admin-list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+    @media (max-width: 640px) {
+      .vb-grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
 
   <div class="announcement">
     <span class="announcement-dot"></span>
-    <p>VIBEZ DROP 01 — اكتشف مجموعتنا الجديدة</p>
-    <span class="announcement-en">NEW DROP / LIMITED PIECES</span>
+    <p id="announcementText">VIBEZ DROP 01 — اكتشف مجموعتنا الجديدة</p>
+    <span class="announcement-en" id="announcementEn">NEW DROP / LIMITED PIECES</span>
   </div>
 
   <header class="header" id="top">
@@ -26,8 +232,8 @@
     </button>
 
     <a class="brand" href="#top" aria-label="VIBEZ Home">
-      <span class="brand-mark">V<span class="brand-cat">⌁</span></span>
-      <span class="brand-name">VIBEZ<small>VIBESBRAND.EG</small></span>
+      <span class="brand-mark" id="brandMarkWrap"><img id="brandLogoImg" src="" alt="VIBEZ Logo" style="display:none;width:28px;height:28px;object-fit:contain;border-radius:6px;"><span id="brandMarkText">V<span class="brand-cat">⌁</span></span></span>
+      <span class="brand-name">VIBEZ<small id="brandSub">VIBESBRAND.EG</small></span>
     </a>
 
     <nav class="desktop-nav">
@@ -78,7 +284,7 @@
       <div class="hero-art">
         <div class="hero-stamp">V<br><span>B</span></div>
         <div class="hero-image-wrap">
-          <img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1100&q=85" alt="Streetwear fashion editorial">
+          <img id="heroMainImg" src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1100&q=85" alt="Streetwear fashion editorial">
           <div class="image-label">VIBEZ / DROP 001</div>
         </div>
         <div class="hero-side-text">STREETWEAR — EVERYDAY UNIFORM — STREETWEAR</div>
@@ -141,7 +347,7 @@
       </div>
 
       <div class="product-grid" id="productGrid">
-        <article class="product-card" data-id="vb001" data-category="hoodies" data-name="VIBEZ Essential Hoodie" data-price="899" data-image="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85">
+        <article class="product-card" data-id="vb001" data-category="hoodies" data-name="VIBEZ Essential Hoodie" data-price="899" data-old-price="" data-sizes="M,L,XL,XXL" data-subtitle="هودي أساسي — أسود" data-image="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85">
           <div class="product-image">
             <span class="product-tag">BEST SELLER</span>
             <button class="favorite-btn" aria-label="إضافة للمفضلة"><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.1-8.8 10.1-8.8 10.1S3.2 13.9 3.2 8.8A4.7 4.7 0 0 1 12 6.4a4.7 4.7 0 0 1 8.8 2.4Z"/></svg></button>
@@ -151,7 +357,7 @@
           <div class="product-info"><div><h3>VIBEZ Essential Hoodie</h3><p>هودي أساسي — أسود</p></div><strong>899 ج.م</strong></div>
         </article>
 
-        <article class="product-card" data-id="vb002" data-category="tshirts" data-name="Core Logo Tee" data-price="449" data-image="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85">
+        <article class="product-card" data-id="vb002" data-category="tshirts" data-name="Core Logo Tee" data-price="449" data-old-price="" data-sizes="M,L,XL,XXL" data-subtitle="تيشيرت — أبيض" data-image="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85">
           <div class="product-image">
             <span class="product-tag tag-new">NEW ARRIVAL</span>
             <button class="favorite-btn" aria-label="إضافة للمفضلة"><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.1-8.8 10.1-8.8 10.1S3.2 13.9 3.2 8.8A4.7 4.7 0 0 1 12 6.4a4.7 4.7 0 0 1 8.8 2.4Z"/></svg></button>
@@ -161,7 +367,7 @@
           <div class="product-info"><div><h3>Core Logo Tee</h3><p>تيشيرت — أبيض</p></div><strong>449 ج.م</strong></div>
         </article>
 
-        <article class="product-card product-tall" data-id="vb003" data-category="pants" data-name="Urban Cargo Pants" data-price="749" data-image="https://images.unsplash.com/photo-1511196044526-5cb3bcb7071b?auto=format&fit=crop&w=900&q=85">
+        <article class="product-card product-tall" data-id="vb003" data-category="pants" data-name="Urban Cargo Pants" data-price="749" data-old-price="" data-sizes="M,L,XL,XXL" data-subtitle="كارغو — أسود" data-image="https://images.unsplash.com/photo-1511196044526-5cb3bcb7071b?auto=format&fit=crop&w=900&q=85">
           <div class="product-image">
             <span class="product-tag">LIMITED</span>
             <button class="favorite-btn" aria-label="إضافة للمفضلة"><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.1-8.8 10.1-8.8 10.1S3.2 13.9 3.2 8.8A4.7 4.7 0 0 1 12 6.4a4.7 4.7 0 0 1 8.8 2.4Z"/></svg></button>
@@ -171,7 +377,7 @@
           <div class="product-info"><div><h3>Urban Cargo Pants</h3><p>كارغو — أسود</p></div><strong>749 ج.م</strong></div>
         </article>
 
-        <article class="product-card" data-id="vb004" data-category="sweatshirts" data-name="After Hours Sweatshirt" data-price="799" data-image="https://images.unsplash.com/photo-1578681994506-b8f463449011?auto=format&fit=crop&w=900&q=85">
+        <article class="product-card" data-id="vb004" data-category="sweatshirts" data-name="After Hours Sweatshirt" data-price="799" data-old-price="" data-sizes="M,L,XL,XXL" data-subtitle="سويتشيرت — رمادي" data-image="https://images.unsplash.com/photo-1578681994506-b8f463449011?auto=format&fit=crop&w=900&q=85">
           <div class="product-image">
             <button class="favorite-btn" aria-label="إضافة للمفضلة"><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.1-8.8 10.1-8.8 10.1S3.2 13.9 3.2 8.8A4.7 4.7 0 0 1 12 6.4a4.7 4.7 0 0 1 8.8 2.4Z"/></svg></button>
             <img src="https://images.unsplash.com/photo-1578681994506-b8f463449011?auto=format&fit=crop&w=900&q=85" alt="After Hours Sweatshirt">
@@ -180,7 +386,7 @@
           <div class="product-info"><div><h3>After Hours Sweatshirt</h3><p>سويتشيرت — رمادي</p></div><strong>799 ج.م</strong></div>
         </article>
 
-        <article class="product-card" data-id="vb005" data-category="accessories" data-name="VIBEZ Classic Cap" data-price="299" data-image="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=900&q=85">
+        <article class="product-card" data-id="vb005" data-category="accessories" data-name="VIBEZ Classic Cap" data-price="299" data-old-price="" data-sizes="One Size" data-subtitle="كاب — أسود" data-image="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=900&q=85">
           <div class="product-image">
             <span class="product-tag tag-new">NEW</span>
             <button class="favorite-btn" aria-label="إضافة للمفضلة"><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.1-8.8 10.1-8.8 10.1S3.2 13.9 3.2 8.8A4.7 4.7 0 0 1 12 6.4a4.7 4.7 0 0 1 8.8 2.4Z"/></svg></button>
@@ -190,7 +396,7 @@
           <div class="product-info"><div><h3>VIBEZ Classic Cap</h3><p>كاب — أسود</p></div><strong>299 ج.م</strong></div>
         </article>
 
-        <article class="product-card" data-id="vb006" data-category="hoodies" data-name="Oversized Shadow Hoodie" data-price="999" data-image="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=900&q=85">
+        <article class="product-card" data-id="vb006" data-category="hoodies" data-name="Oversized Shadow Hoodie" data-price="999" data-old-price="" data-sizes="M,L,XL,XXL" data-subtitle="أوفر سايز — أسود" data-image="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=900&q=85">
           <div class="product-image">
             <span class="product-tag">VIBEZ PICK</span>
             <button class="favorite-btn" aria-label="إضافة للمفضلة"><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.1-8.8 10.1-8.8 10.1S3.2 13.9 3.2 8.8A4.7 4.7 0 0 1 12 6.4a4.7 4.7 0 0 1 8.8 2.4Z"/></svg></button>
@@ -200,7 +406,7 @@
           <div class="product-info"><div><h3>Oversized Shadow Hoodie</h3><p>أوفر سايز — أسود</p></div><strong>999 ج.م</strong></div>
         </article>
       </div>
-      <p class="demo-note">* المنتجات والأسعار المعروضة حاليًا تجريبية وقابلة للتعديل من لوحة الإدارة بعد ربط Firebase.</p>
+      <p class="demo-note" id="storeNote">* المنتجات والأسعار متصلة بقاعدة Firebase ويمكن تعديلها لحظياً من لوحة الإدارة.</p>
       <div class="center-action"><a href="#shop" class="btn btn-outline">استكشف كل المنتجات <span>↗</span></a></div>
     </section>
 
@@ -237,17 +443,38 @@
   <footer class="footer" id="social">
     <div class="footer-top">
       <div class="footer-brand">
-        <a class="brand footer-logo" href="#top"><span class="brand-mark">V<span class="brand-cat">⌁</span></span><span class="brand-name">VIBEZ<small>VIBESBRAND.EG</small></span></a>
-        <p>NOT JUST AN OUTFIT. IT'S A VIBE.</p>
+        <a class="brand footer-logo" href="#top"><span class="brand-mark">V<span class="brand-cat">⌁</span></span><span class="brand-name">VIBEZ<small id="footerBrandSub">VIBESBRAND.EG</small></span></a>
+        <p id="footerSlogan">NOT JUST AN OUTFIT. IT'S A VIBE.</p>
+        <small id="footerHours" style="display:block;opacity:.75;margin-top:6px;">الشحن والتواصل: يومياً من 12 ظهراً حتى 11 مساءً</small>
       </div>
       <div class="footer-links"><h4>EXPLORE</h4><a href="#home">الرئيسية</a><a href="#shop">المتجر</a><a href="#collections">المجموعات</a><a href="#about">عن البراند</a></div>
-      <div class="footer-links"><h4>HELP</h4><a href="#shipping">الشحن والتوصيل</a><a href="#returns">الاستبدال والاسترجاع</a><a href="#payment">طرق الدفع</a><a href="mailto:hello@vibesbrand.eg">تواصل معنا</a></div>
-      <div class="footer-links"><h4>FOLLOW THE VIBE</h4><a href="#" target="_blank" rel="noopener">Instagram ↗</a><a href="#" target="_blank" rel="noopener">TikTok ↗</a><a href="#" target="_blank" rel="noopener">Facebook ↗</a><a href="#" target="_blank" rel="noopener">WhatsApp ↗</a></div>
+      <div class="footer-links"><h4>HELP</h4><a href="#shipping" id="shippingInfoLink">الشحن والتوصيل</a><a href="#returns" id="returnsInfoLink">الاستبدال والاسترجاع</a><a href="#payment">طرق الدفع</a><a href="mailto:hello@vibesbrand.eg" id="contactEmailLink">تواصل معنا</a></div>
+      <div class="footer-links">
+        <h4>FOLLOW THE VIBE</h4>
+        <div class="vb-social-apps">
+          <a class="vb-app-tile" id="linkInstagram" href="https://instagram.com" target="_blank" rel="noopener">
+            <span class="vb-app-icon vb-app-ig"><i class="fab fa-instagram"></i></span>
+            <span>Instagram</span>
+          </a>
+          <a class="vb-app-tile" id="linkTiktok" href="https://tiktok.com" target="_blank" rel="noopener">
+            <span class="vb-app-icon vb-app-tt"><i class="fab fa-tiktok"></i></span>
+            <span>TikTok</span>
+          </a>
+          <a class="vb-app-tile" id="linkFacebook" href="https://facebook.com" target="_blank" rel="noopener">
+            <span class="vb-app-icon vb-app-fb"><i class="fab fa-facebook-f"></i></span>
+            <span>Facebook</span>
+          </a>
+          <a class="vb-app-tile" id="linkWhatsapp" href="https://wa.me/201000000000" target="_blank" rel="noopener">
+            <span class="vb-app-icon vb-app-wa"><i class="fab fa-whatsapp"></i></span>
+            <span>WhatsApp</span>
+          </a>
+        </div>
+      </div>
     </div>
     <div class="payment-strip" id="payment">
       <span>PAYMENT OPTIONS</span>
       <div class="payment-logos"><b>VISA</b><b>mastercard</b><b>vodafone cash</b><b>INSTAPAY</b><b>CASH ON DELIVERY</b></div>
-      <small>طرق الدفع الفعلية وتفاصيل التحويل هتتحدد من إعدادات المتجر.</small>
+      <small id="paymentNote">طرق الدفع الفعلية وتفاصيل التحويل هتتحدد من إعدادات المتجر.</small>
     </div>
     <div class="footer-bottom"><span>© 2026 VIBEZ. ALL RIGHTS RESERVED.</span><span>DESIGNED FOR THE BOLD.</span><a href="#top">BACK TO TOP ↑</a></div>
   </footer>
@@ -278,11 +505,230 @@
     <div id="favoriteItems" class="cart-items"><div class="empty-state">قائمة المفضلة فارغة حاليًا.</div></div>
   </aside>
 
+  <!-- Checkout WhatsApp Modal -->
+  <div class="vb-modal-bg" id="checkoutModal">
+    <div class="vb-modal" style="max-width:480px;">
+      <div class="vb-modal-head">
+        <h3>إتمام الطلب عبر واتساب</h3>
+        <button class="icon-btn" id="closeCheckoutModal" aria-label="إغلاق">×</button>
+      </div>
+      <form id="checkoutForm">
+        <div class="vb-field">
+          <label>الاسم بالكامل</label>
+          <input type="text" id="coName" required placeholder="مثال: كريم محمود">
+        </div>
+        <div class="vb-grid-2">
+          <div class="vb-field">
+            <label>رقم الموبايل</label>
+            <input type="tel" id="coPhone" required placeholder="01xxxxxxxxx">
+          </div>
+          <div class="vb-field">
+            <label>المحافظة</label>
+            <input type="text" id="coGov" required placeholder="مثال: الشرقية">
+          </div>
+        </div>
+        <div class="vb-field">
+          <label>العنوان بالتفصيل</label>
+          <input type="text" id="coAddress" required placeholder="المدينة / الشارع / علامة مميزة">
+        </div>
+        <div class="vb-field">
+          <label>طريقة الدفع</label>
+          <select id="coPayment">
+            <option value="الدفع عند الاستلام (COD)">الدفع عند الاستلام (COD)</option>
+            <option value="فودافون كاش">فودافون كاش</option>
+            <option value="InstaPay">InstaPay</option>
+          </select>
+        </div>
+        <div class="vb-field">
+          <label>ملاحظات إضافية</label>
+          <textarea id="coNotes" rows="2" placeholder="أي تفاصيل للطلب أو التوصيل..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">إرسال الطلب على واتساب ↗</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Gate Modal -->
+  <div class="vb-modal-bg" id="adminGateModal">
+    <div class="vb-modal" style="max-width:380px;">
+      <div class="vb-modal-head">
+        <h3>دخول إدارة VIBEZ</h3>
+        <button class="icon-btn" id="closeAdminGate" aria-label="إغلاق">×</button>
+      </div>
+      <div class="vb-field">
+        <label>كلمة مرور الإدارة</label>
+        <input type="password" id="adminPassInput" placeholder="••••••">
+      </div>
+      <button class="btn btn-primary" style="width:100%;" id="adminLoginBtn">دخول</button>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard Modal -->
+  <div class="vb-modal-bg" id="adminPanelModal">
+    <div class="vb-modal">
+      <div class="vb-modal-head">
+        <h3>لوحة إدارة VIBEZ BRAND</h3>
+        <div style="display:flex;gap:8px;">
+          <button class="vb-mini-btn" id="adminLogoutBtn">خروج</button>
+          <button class="icon-btn" id="closeAdminPanel" aria-label="إغلاق">×</button>
+        </div>
+      </div>
+
+      <div class="vb-tabs">
+        <button class="vb-tab active" data-tab="tabProducts">المنتجات</button>
+        <button class="vb-tab" data-tab="tabSettings">هوية البراند والروابط</button>
+      </div>
+
+      <div id="tabProducts">
+        <input type="hidden" id="editProdId">
+        <div class="vb-grid-2">
+          <div class="vb-field">
+            <label>اسم المنتج</label>
+            <input type="text" id="pName" placeholder="مثال: Hoodie Boxy DTF">
+          </div>
+          <div class="vb-field">
+            <label>الفئة</label>
+            <select id="pCategory">
+              <option value="hoodies">هوديز</option>
+              <option value="tshirts">تيشيرتات</option>
+              <option value="sweatshirts">سويتشيرت</option>
+              <option value="pants">بناطيل</option>
+              <option value="accessories">إكسسوارات</option>
+            </select>
+          </div>
+        </div>
+        <div class="vb-grid-2">
+          <div class="vb-field">
+            <label>السعر الحالي (ج.م)</label>
+            <input type="number" id="pPrice" placeholder="899">
+          </div>
+          <div class="vb-field">
+            <label>السعر قبل الخصم (اختياري)</label>
+            <input type="number" id="pOldPrice" placeholder="1150">
+          </div>
+        </div>
+        <div class="vb-grid-2">
+          <div class="vb-field">
+            <label>المقاسات (مفصولة بفاصلة)</label>
+            <input type="text" id="pSizes" value="M,L,XL,XXL">
+          </div>
+          <div class="vb-field">
+            <label>شارة المنتج (اختياري)</label>
+            <input type="text" id="pTag" placeholder="SALE / NEW / DTF">
+          </div>
+        </div>
+        <div class="vb-field">
+          <label>وصف مختصر / خامة</label>
+          <input type="text" id="pSubtitle" placeholder="قطن تقيل — طباعة DTF">
+        </div>
+        <div class="vb-field">
+          <label>رفع صورة مجاني (Cloudinary Preset) أو لصق رابط مباشر</label>
+          <div class="vb-grid-2">
+            <input type="file" id="pImageFile" accept="image/*">
+            <input type="url" id="pImageUrl" placeholder="https://... رابط الصورة">
+          </div>
+          <small id="pUploadStatus" style="color:#f59e0b;"></small>
+        </div>
+        <div class="vb-row-actions">
+          <button class="btn btn-primary" id="saveProductBtn">حفظ المنتج</button>
+          <button class="vb-mini-btn" id="resetProductBtn">تفريغ النموذج</button>
+        </div>
+        <hr style="border:0;border-top:1px solid rgba(255,255,255,0.1);margin:16px 0;">
+        <div id="adminProductsList"></div>
+      </div>
+
+      <div id="tabSettings" style="display:none;">
+        <div class="vb-grid-2">
+          <div class="vb-field">
+            <label>نص الشريط العلوي</label>
+            <input type="text" id="sAnnouncement">
+          </div>
+          <div class="vb-field">
+            <label>نص إنجليزي للشريط</label>
+            <input type="text" id="sAnnouncementEn">
+          </div>
+        </div>
+        <div class="vb-grid-2">
+          <div class="vb-field">
+            <label>رقم واتساب استقبال الطلبات (مثال: 2010xxxxxxxx)</label>
+            <input type="text" id="sWhatsappPhone">
+          </div>
+          <div class="vb-field">
+            <label>إيميل التواصل</label>
+            <input type="email" id="sEmail">
+          </div>
+        </div>
+        <div class="vb-grid-2">
+          <div class="vb-field">
+            <label>رابط الشعار (Logo URL)</label>
+            <input type="url" id="sLogoUrl" placeholder="https://...">
+          </div>
+          <div class="vb-field">
+            <label>مواعيد العمل / الشحن</label>
+            <input type="text" id="sHours">
+          </div>
+        </div>
+        <div class="vb-grid-2">
+          <div class="vb-field">
+            <label>رابط Instagram</label>
+            <input type="url" id="sInstagram">
+          </div>
+          <div class="vb-field">
+            <label>رابط TikTok</label>
+            <input type="url" id="sTiktok">
+          </div>
+        </div>
+        <div class="vb-grid-2">
+          <div class="vb-field">
+            <label>رابط Facebook</label>
+            <input type="url" id="sFacebook">
+          </div>
+          <div class="vb-field">
+            <label>ملاحظة الدفع</label>
+            <input type="text" id="sPaymentNote">
+          </div>
+        </div>
+        <div class="vb-grid-2">
+          <div class="vb-field">
+            <label>سياسة الشحن</label>
+            <input type="text" id="sShipping">
+          </div>
+          <div class="vb-field">
+            <label>سياسة الاستبدال والاسترجاع</label>
+            <input type="text" id="sReturns">
+          </div>
+        </div>
+        <button class="btn btn-primary" id="saveSettingsBtn">حفظ إعدادات البراند</button>
+      </div>
+    </div>
+  </div>
+
+  <button class="vb-admin-trigger" id="adminTriggerBtn" aria-label="إدارة البراند" title="إدارة البراند">
+    <i class="fa-solid fa-sliders"></i>
+  </button>
+
   <div class="toast" id="toast">تمت الإضافة بنجاح</div>
   <button class="back-top" id="backTop" aria-label="العودة للأعلى">↑</button>
 
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+
   <script>
     (() => {
+      const ADMIN_PASSCODE = "175098";
+      const CLOUDINARY_CLOUD_NAME = "demo";
+      const CLOUDINARY_UPLOAD_PRESET = "ml_default";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyCzddbE_g5qsqTh7lQRDqh0Gmo28Seyr08",
+        authDomain: "kimo-academy-48541.firebaseapp.com",
+        databaseURL: "https://kimo-academy-48541-default-rtdb.firebaseio.com",
+        projectId: "kimo-academy-48541",
+        storageBucket: "kimo-academy-48541.appspot.com",
+        messagingSenderId: "385013785557",
+        appId: "1:385013785557:web:a2e54aa4a1e1b8d187135c"
+      };
+
       const $ = (s, root=document) => root.querySelector(s);
       const $$ = (s, root=document) => [...root.querySelectorAll(s)];
       const overlay = $("#overlay");
@@ -309,56 +755,247 @@
         $("#searchPanel").classList.add("show");
         $("#searchInput").focus();
       });
-      $("#searchClose").addEventListener("click", () => $("#searchPanel").classList.remove("show"));
-      $("#searchInput").addEventListener("input", e => {
-        const q = e.target.value.trim().toLowerCase();
-        $$(".product-card").forEach(card => {
-          card.hidden = !card.dataset.name.toLowerCase().includes(q);
-        });
+      $("#searchClose").addEventListener("click", () => {
+        $("#searchPanel").classList.remove("show");
+        $("#searchInput").value = "";
+        applyFiltersAndSearch();
       });
+      $("#searchInput").addEventListener("input", applyFiltersAndSearch);
 
       let cart = [];
       let favorites = [];
-      const money = n => `${Number(n).toLocaleString("en-US")} ج.م`;
-      const cards = () => $$(".product-card");
-      const productFrom = card => ({
-        id: card.dataset.id, name: card.dataset.name,
-        price: Number(card.dataset.price), image: card.dataset.image
-      });
+      let dbProducts = {};
+      let isAdminUnlocked = sessionStorage.getItem("vibez_admin_unlocked") === "1";
+      let currentFilter = "all";
 
-      function updateCart() {
-        $("#cartCount").textContent = cart.reduce((s,p) => s+p.qty, 0);
-        $("#cartTotal").textContent = money(cart.reduce((s,p) => s+p.price*p.qty, 0));
-        $("#cartItems").innerHTML = cart.length ? cart.map(p => `
-          <div class="cart-item">
-            <img src="${p.image}" alt="">
-            <div class="cart-item-info"><b>${p.name}</b><span>${money(p.price)}</span>
-              <div class="qty-control"><button data-minus="${p.id}">−</button><span>${p.qty}</span><button data-plus="${p.id}">+</button></div>
-            </div>
-            <button class="remove-item" data-remove="${p.id}" aria-label="حذف">×</button>
-          </div>`).join("") : '<div class="empty-state">لسه مفيش منتجات في السلة.<br>ابدأ اختار القطع اللي عجبتك.</div>';
-      }
-      function updateFavorites() {
-        $("#favoriteCount").textContent = favorites.length;
-        $("#favoriteItems").innerHTML = favorites.length ? favorites.map(p => `
-          <div class="cart-item"><img src="${p.image}" alt=""><div class="cart-item-info"><b>${p.name}</b><span>${money(p.price)}</span><button class="mini-add" data-fav-add="${p.id}">أضف للسلة</button></div><button class="remove-item" data-fav-remove="${p.id}">×</button></div>`).join("") : '<div class="empty-state">قائمة المفضلة فارغة حاليًا.</div>';
-        $$(".product-card").forEach(card => {
-          const active = favorites.some(p => p.id === card.dataset.id);
-          card.querySelector(".favorite-btn").classList.toggle("is-favorite", active);
-        });
-      }
-      function addToCart(p) {
-        const found = cart.find(x => x.id === p.id);
-        found ? found.qty++ : cart.push({...p, qty:1});
-        updateCart(); showToast("اتضاف للسلة بنجاح");
-      }
+      const defaultSettings = {
+        announcement: "VIBEZ DROP 01 — اكتشف مجموعتنا الجديدة",
+        announcementEn: "NEW DROP / LIMITED PIECES",
+        whatsappPhone: "201000000000",
+        email: "hello@vibesbrand.eg",
+        logoUrl: "",
+        hours: "الشحن والتواصل: يومياً من 12 ظهراً حتى 11 مساءً",
+        instagram: "https://instagram.com",
+        tiktok: "https://tiktok.com",
+        facebook: "https://facebook.com",
+        paymentNote: "طرق الدفع الفعلية وتفاصيل التحويل هتتحدد من إعدادات المتجر.",
+        shipping: "الشحن خلال 2 إلى 5 أيام عمل لجميع المحافظات.",
+        returns: "الاستبدال متاح خلال 14 يوماً بحالة المصنع."
+      };
+      let storeSettings = { ...defaultSettings };
+
+      const money = n => `${Number(n || 0).toLocaleString("en-US")} ج.م`;
+      const cards = () => $$(".product-card");
+      const escapeHtml = s => String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+
       let toastTimer;
       function showToast(message) {
         $("#toast").textContent = message;
         $("#toast").classList.add("show");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => $("#toast").classList.remove("show"), 2200);
+        toastTimer = setTimeout(() => $("#toast").classList.remove("show"), 2400);
       }
+
+      // ظهور تدريجي سلس للمنتجات
+      const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach((entry, idx) => {
+          if (entry.isIntersecting) {
+            setTimeout(() => entry.target.classList.add("vb-reveal"), idx * 65);
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      function observeCards() {
+        cards().forEach(card => {
+          card.classList.remove("vb-reveal");
+          revealObserver.observe(card);
+        });
+      }
+
+      function applySettingsToUI(cfg) {
+        storeSettings = { ...defaultSettings, ...(cfg || {}) };
+        $("#announcementText").textContent = storeSettings.announcement;
+        $("#announcementEn").textContent = storeSettings.announcementEn;
+        $("#footerHours").textContent = storeSettings.hours;
+        $("#paymentNote").textContent = storeSettings.paymentNote;
+        $("#contactEmailLink").href = `mailto:${storeSettings.email}`;
+        $("#linkInstagram").href = storeSettings.instagram;
+        $("#linkTiktok").href = storeSettings.tiktok;
+        $("#linkFacebook").href = storeSettings.facebook;
+
+        const cleanWa = String(storeSettings.whatsappPhone || "").replace(/\D/g, "");
+        $("#linkWhatsapp").href = cleanWa ? `https://wa.me/${cleanWa}` : "https://wa.me/";
+
+        const logoImg = $("#brandLogoImg");
+        const logoText = $("#brandMarkText");
+        if (storeSettings.logoUrl) {
+          logoImg.src = storeSettings.logoUrl;
+          logoImg.style.display = "inline-block";
+          logoText.style.display = "none";
+        } else {
+          logoImg.style.display = "none";
+          logoText.style.display = "inline-flex";
+        }
+
+        $("#sAnnouncement").value = storeSettings.announcement;
+        $("#sAnnouncementEn").value = storeSettings.announcementEn;
+        $("#sWhatsappPhone").value = storeSettings.whatsappPhone;
+        $("#sEmail").value = storeSettings.email;
+        $("#sLogoUrl").value = storeSettings.logoUrl;
+        $("#sHours").value = storeSettings.hours;
+        $("#sInstagram").value = storeSettings.instagram;
+        $("#sTiktok").value = storeSettings.tiktok;
+        $("#sFacebook").value = storeSettings.facebook;
+        $("#sPaymentNote").value = storeSettings.paymentNote;
+        $("#sShipping").value = storeSettings.shipping;
+        $("#sReturns").value = storeSettings.returns;
+      }
+
+      function buildProductCardHTML(id, p) {
+        const sizesArr = String(p.sizes || "M,L,XL,XXL").split(",").map(s => s.trim()).filter(Boolean);
+        const price = Number(p.price || 0);
+        const oldPrice = Number(p.oldPrice || 0);
+        const hasSale = oldPrice > price && price > 0;
+        const salePct = hasSale ? Math.round(((oldPrice - price) / oldPrice) * 100) : 0;
+
+        return `
+          <article class="product-card ${p.isPinned ? "is-pinned" : ""}" data-id="${escapeHtml(id)}" data-category="${escapeHtml(p.category || "hoodies")}" data-name="${escapeHtml(p.name || "")}" data-price="${price}" data-old-price="${oldPrice || ""}" data-sizes="${escapeHtml(sizesArr.join(","))}" data-subtitle="${escapeHtml(p.subtitle || "")}" data-image="${escapeHtml(p.image || "")}">
+            <div class="product-image">
+              ${p.tag ? `<span class="product-tag">${escapeHtml(p.tag)}</span>` : ""}
+              <button class="favorite-btn" aria-label="إضافة للمفضلة"><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.1-8.8 10.1-8.8 10.1S3.2 13.9 3.2 8.8A4.7 4.7 0 0 1 12 6.4a4.7 4.7 0 0 1 8.8 2.4Z"/></svg></button>
+              <img src="${escapeHtml(p.image || "")}" alt="${escapeHtml(p.name || "")}">
+              <button class="quick-add">+ أضف للسلة</button>
+            </div>
+            <div class="product-info">
+              <div>
+                <h3>${escapeHtml(p.name || "")}</h3>
+                <p>${escapeHtml(p.subtitle || "")}</p>
+                ${hasSale ? `<span class="vb-sale-badge">خصم ${salePct}%</span>` : ""}
+                <select class="vb-size-select" aria-label="اختر المقاس">
+                  ${sizesArr.map(sz => `<option value="${escapeHtml(sz)}">المقاس: ${escapeHtml(sz)}</option>`).join("")}
+                </select>
+              </div>
+              <div class="vb-price-wrap">
+                <strong>${money(price)}</strong>
+                ${hasSale ? `<span class="vb-old-price">${money(oldPrice)}</span>` : ""}
+              </div>
+            </div>
+            ${isAdminUnlocked ? `
+              <div class="vb-admin-actions" style="padding:0 12px 12px;">
+                <button class="vb-mini-btn pin" data-admin-pin="${escapeHtml(id)}">${p.isPinned ? "إلغاء التثبيت" : "تثبيت"}</button>
+                <button class="vb-mini-btn" data-admin-edit="${escapeHtml(id)}">تعديل</button>
+                <button class="vb-mini-btn del" data-admin-del="${escapeHtml(id)}">حذف</button>
+              </div>` : ""}
+          </article>`;
+      }
+
+      function renderFirebaseProducts() {
+        const entries = Object.entries(dbProducts || {});
+        if (!entries.length) {
+          observeCards();
+          updateFavorites();
+          applyFiltersAndSearch();
+          renderAdminProductsList();
+          return;
+        }
+        entries.sort((a, b) => {
+          const pinDiff = (b[1].isPinned ? 1 : 0) - (a[1].isPinned ? 1 : 0);
+          if (pinDiff !== 0) return pinDiff;
+          return (b[1].updatedAt || b[1].createdAt || 0) - (a[1].updatedAt || a[1].createdAt || 0);
+        });
+        $("#productGrid").innerHTML = entries.map(([id, p]) => buildProductCardHTML(id, p)).join("");
+        $("#storeNote").textContent = "* المنتجات والأسعار متصلة بقاعدة Firebase وتُحدّث لحظياً.";
+        observeCards();
+        updateFavorites();
+        applyFiltersAndSearch();
+        renderAdminProductsList();
+      }
+
+      function productFrom(card) {
+        const sizeSelect = card.querySelector(".vb-size-select");
+        const size = sizeSelect ? sizeSelect.value : (card.dataset.sizes || "M").split(",")[0];
+        return {
+          id: card.dataset.id,
+          name: card.dataset.name,
+          price: Number(card.dataset.price),
+          image: card.dataset.image,
+          size
+        };
+      }
+
+      function updateCart() {
+        $("#cartCount").textContent = cart.reduce((s,p) => s + p.qty, 0);
+        $("#cartTotal").textContent = money(cart.reduce((s,p) => s + p.price * p.qty, 0));
+        $("#cartItems").innerHTML = cart.length ? cart.map((p, idx) => `
+          <div class="cart-item">
+            <img src="${escapeHtml(p.image)}" alt="">
+            <div class="cart-item-info">
+              <b>${escapeHtml(p.name)}</b>
+              <span>${money(p.price)} ${p.size ? `• مقاس ${escapeHtml(p.size)}` : ""}</span>
+              <div class="qty-control">
+                <button data-minus="${idx}">−</button>
+                <span>${p.qty}</span>
+                <button data-plus="${idx}">+</button>
+              </div>
+            </div>
+            <button class="remove-item" data-remove="${idx}" aria-label="حذف">×</button>
+          </div>`).join("") : '<div class="empty-state">لسه مفيش منتجات في السلة.<br>ابدأ اختار القطع اللي عجبتك.</div>';
+      }
+
+      function updateFavorites() {
+        $("#favoriteCount").textContent = favorites.length;
+        $("#favoriteItems").innerHTML = favorites.length ? favorites.map(p => `
+          <div class="cart-item"><img src="${escapeHtml(p.image)}" alt=""><div class="cart-item-info"><b>${escapeHtml(p.name)}</b><span>${money(p.price)}</span><button class="mini-add" data-fav-add="${escapeHtml(p.id)}">أضف للسلة</button></div><button class="remove-item" data-fav-remove="${escapeHtml(p.id)}">×</button></div>`).join("") : '<div class="empty-state">قائمة المفضلة فارغة حاليًا.</div>';
+        cards().forEach(card => {
+          const favBtn = card.querySelector(".favorite-btn");
+          if (favBtn) favBtn.classList.toggle("is-favorite", favorites.some(p => p.id === card.dataset.id));
+        });
+      }
+
+      function addToCart(p) {
+        const found = cart.find(x => x.id === p.id && x.size === p.size);
+        found ? found.qty++ : cart.push({ ...p, qty: 1 });
+        updateCart();
+        showToast("اتضاف للسلة بنجاح");
+      }
+
+      function applyFiltersAndSearch() {
+        const q = ($("#searchInput").value || "").trim().toLowerCase();
+        let count = 0;
+        cards().forEach(card => {
+          const matchCat = currentFilter === "all" || card.dataset.category === currentFilter;
+          const matchQ = !q || (card.dataset.name || "").toLowerCase().includes(q) || (card.dataset.subtitle || "").toLowerCase().includes(q);
+          const visible = matchCat && matchQ;
+          card.hidden = !visible;
+          if (visible) {
+            count++;
+            card.classList.add("vb-reveal");
+          }
+        });
+        $("#resultsCount").textContent = `${String(count).padStart(2, "0")} PRODUCTS`;
+      }
+
+      // Firebase Realtime Database (معزول تحت vibez_brand)
+      let productsRef = null;
+      let settingsRef = null;
+      try {
+        if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+        const db = firebase.database();
+        productsRef = db.ref("vibez_brand/products");
+        settingsRef = db.ref("vibez_brand/settings");
+
+        settingsRef.on("value", snap => {
+          if (snap.exists()) applySettingsToUI(snap.val());
+        });
+        productsRef.on("value", snap => {
+          dbProducts = snap.val() || {};
+          renderFirebaseProducts();
+        });
+      } catch (err) {
+        console.warn("Firebase init notice:", err);
+      }
+
       document.addEventListener("click", e => {
         const card = e.target.closest(".product-card");
         if (e.target.closest(".quick-add") && card) addToCart(productFrom(card));
@@ -367,45 +1004,281 @@
           favorites.some(x => x.id === p.id)
             ? favorites = favorites.filter(x => x.id !== p.id)
             : favorites.push(p);
-          updateFavorites(); showToast("تم تحديث المفضلة");
+          updateFavorites();
+          showToast("تم تحديث المفضلة");
         }
         const plus = e.target.closest("[data-plus]");
         const minus = e.target.closest("[data-minus]");
         const remove = e.target.closest("[data-remove]");
         const favRemove = e.target.closest("[data-fav-remove]");
         const favAdd = e.target.closest("[data-fav-add]");
-        if (plus) { const p=cart.find(x=>x.id===plus.dataset.plus); if(p)p.qty++; updateCart(); }
-        if (minus) { const p=cart.find(x=>x.id===minus.dataset.minus); if(p)p.qty--; cart=cart.filter(x=>x.qty>0); updateCart(); }
-        if (remove) { cart=cart.filter(x=>x.id!==remove.dataset.remove); updateCart(); }
-        if (favRemove) { favorites=favorites.filter(x=>x.id!==favRemove.dataset.favRemove); updateFavorites(); }
-        if (favAdd) { const p=favorites.find(x=>x.id===favAdd.dataset.favAdd); if(p)addToCart(p); }
+        if (plus) { const item = cart[Number(plus.dataset.plus)]; if (item) item.qty++; updateCart(); }
+        if (minus) { const idx = Number(minus.dataset.minus); if (cart[idx]) { cart[idx].qty--; if (cart[idx].qty <= 0) cart.splice(idx, 1); } updateCart(); }
+        if (remove) { cart.splice(Number(remove.dataset.remove), 1); updateCart(); }
+        if (favRemove) { favorites = favorites.filter(x => x.id !== favRemove.dataset.favRemove); updateFavorites(); }
+        if (favAdd) {
+          const fav = favorites.find(x => x.id === favAdd.dataset.favAdd);
+          if (fav) addToCart({ ...fav, size: fav.size || "M" });
+        }
+
+        const pinId = e.target.closest("[data-admin-pin]")?.dataset.adminPin;
+        const editId = e.target.closest("[data-admin-edit]")?.dataset.adminEdit;
+        const delId = e.target.closest("[data-admin-del]")?.dataset.adminDel;
+        if (pinId && productsRef && dbProducts[pinId]) {
+          productsRef.child(pinId).update({ isPinned: !dbProducts[pinId].isPinned });
+        }
+        if (editId) fillProductForm(editId);
+        if (delId && productsRef && confirm("حذف المنتج نهائياً؟")) {
+          productsRef.child(delId).remove().then(() => showToast("تم حذف المنتج"));
+        }
       });
 
       $("#filters").addEventListener("click", e => {
         const btn = e.target.closest("[data-filter]");
         if (!btn) return;
-        $$(".filter-btn").forEach(b => b.classList.toggle("active", b===btn));
-        const filter = btn.dataset.filter;
-        let count=0;
-        cards().forEach(card => {
-          const visible = filter==="all" || card.dataset.category===filter;
-          card.hidden = !visible;
-          if(visible)count++;
-        });
-        $("#resultsCount").textContent = `${String(count).padStart(2,"0")} PRODUCTS`;
+        $$(".filter-btn").forEach(b => b.classList.toggle("active", b === btn));
+        currentFilter = btn.dataset.filter;
+        applyFiltersAndSearch();
       });
+
       $$(".category-card").forEach(card => card.addEventListener("click", () => {
         const category = card.dataset.category;
         const btn = $(`.filter-btn[data-filter="${category}"]`);
-        if(btn) btn.click();
+        if (btn) btn.click();
       }));
+
+      // إتمام الطلب عبر واتساب
       $("#checkoutBtn").addEventListener("click", () => {
-        if(!cart.length) return showToast("السلة فارغة، اختار منتجات الأول");
-        showToast("صفحة إتمام الطلب هتتربط في المرحلة التالية");
+        if (!cart.length) return showToast("السلة فارغة، اختار منتجات الأول");
+        closeAll();
+        $("#checkoutModal").classList.add("open");
       });
-      $("#backTop").addEventListener("click", () => window.scrollTo({top:0, behavior:"smooth"}));
-      window.addEventListener("scroll", () => $("#backTop").classList.toggle("visible", window.scrollY>500));
-      updateCart(); updateFavorites();
+      $("#closeCheckoutModal").addEventListener("click", () => $("#checkoutModal").classList.remove("open"));
+
+      $("#checkoutForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const phoneTarget = String(storeSettings.whatsappPhone || "").replace(/\D/g, "");
+        if (!phoneTarget) return showToast("رقم الواتساب غير مضبوط في الإدارة");
+
+        const name = $("#coName").value.trim();
+        const phone = $("#coPhone").value.trim();
+        const gov = $("#coGov").value.trim();
+        const address = $("#coAddress").value.trim();
+        const payment = $("#coPayment").value;
+        const notes = $("#coNotes").value.trim();
+
+        const itemsLines = cart.map((item, i) =>
+          `${i + 1}. ${item.name} (${item.size || "-"}) × ${item.qty} = ${money(item.price * item.qty)}`
+        ).join("\n");
+        const total = cart.reduce((s, p) => s + p.price * p.qty, 0);
+
+        const message = [
+          "*طلب جديد — VIBEZ BRAND*",
+          "━━━━━━━━━━━━━━",
+          `الاسم: ${name}`,
+          `الموبايل: ${phone}`,
+          `المحافظة: ${gov}`,
+          `العنوان: ${address}`,
+          `طريقة الدفع: ${payment}`,
+          notes ? `ملاحظات: ${notes}` : "",
+          "━━━━━━━━━━━━━━",
+          "*المنتجات:*",
+          itemsLines,
+          "━━━━━━━━━━━━━━",
+          `*الإجمالي المبدئي:* ${money(total)}`
+        ].filter(Boolean).join("\n");
+
+        const waUrl = `https://wa.me/${phoneTarget}?text=${encodeURIComponent(message)}`;
+        $("#checkoutModal").classList.remove("open");
+        window.open(waUrl, "_blank", "noopener");
+      });
+
+      // لوحة الإدارة
+      $("#adminTriggerBtn").addEventListener("click", () => {
+        if (isAdminUnlocked) {
+          renderAdminProductsList();
+          $("#adminPanelModal").classList.add("open");
+        } else {
+          $("#adminPassInput").value = "";
+          $("#adminGateModal").classList.add("open");
+        }
+      });
+      $("#closeAdminGate").addEventListener("click", () => $("#adminGateModal").classList.remove("open"));
+      $("#closeAdminPanel").addEventListener("click", () => $("#adminPanelModal").classList.remove("open"));
+
+      $("#adminLoginBtn").addEventListener("click", () => {
+        if ($("#adminPassInput").value === ADMIN_PASSCODE) {
+          isAdminUnlocked = true;
+          sessionStorage.setItem("vibez_admin_unlocked", "1");
+          $("#adminGateModal").classList.remove("open");
+          renderFirebaseProducts();
+          $("#adminPanelModal").classList.add("open");
+          showToast("تم فتح لوحة الإدارة");
+        } else {
+          showToast("كلمة المرور غير صحيحة");
+        }
+      });
+
+      $("#adminLogoutBtn").addEventListener("click", () => {
+        isAdminUnlocked = false;
+        sessionStorage.removeItem("vibez_admin_unlocked");
+        $("#adminPanelModal").classList.remove("open");
+        renderFirebaseProducts();
+        showToast("تم تسجيل الخروج من الإدارة");
+      });
+
+      $$(".vb-tab").forEach(tabBtn => {
+        tabBtn.addEventListener("click", () => {
+          $$(".vb-tab").forEach(b => b.classList.toggle("active", b === tabBtn));
+          $("#tabProducts").style.display = tabBtn.dataset.tab === "tabProducts" ? "block" : "none";
+          $("#tabSettings").style.display = tabBtn.dataset.tab === "tabSettings" ? "block" : "none";
+        });
+      });
+
+      function resetProductForm() {
+        $("#editProdId").value = "";
+        $("#pName").value = "";
+        $("#pCategory").value = "hoodies";
+        $("#pPrice").value = "";
+        $("#pOldPrice").value = "";
+        $("#pSizes").value = "M,L,XL,XXL";
+        $("#pTag").value = "";
+        $("#pSubtitle").value = "";
+        $("#pImageFile").value = "";
+        $("#pImageUrl").value = "";
+        $("#pUploadStatus").textContent = "";
+      }
+
+      function fillProductForm(id) {
+        const p = dbProducts[id];
+        if (!p) return;
+        $("#editProdId").value = id;
+        $("#pName").value = p.name || "";
+        $("#pCategory").value = p.category || "hoodies";
+        $("#pPrice").value = p.price || "";
+        $("#pOldPrice").value = p.oldPrice || "";
+        $("#pSizes").value = p.sizes || "M,L,XL,XXL";
+        $("#pTag").value = p.tag || "";
+        $("#pSubtitle").value = p.subtitle || "";
+        $("#pImageUrl").value = p.image || "";
+        $("#pUploadStatus").textContent = "وضع التعديل نشط";
+        $$(".vb-tab")[0].click();
+        $("#adminPanelModal").classList.add("open");
+      }
+
+      $("#resetProductBtn").addEventListener("click", resetProductForm);
+
+      $("#pImageFile").addEventListener("change", async e => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        $("#pUploadStatus").textContent = "جاري رفع الصورة مجاناً...";
+        const fd = new FormData();
+        fd.append("file", file);
+        fd.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+        try {
+          const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`, {
+            method: "POST",
+            body: fd
+          });
+          const data = await res.json();
+          if (data.secure_url) {
+            $("#pImageUrl").value = data.secure_url;
+            $("#pUploadStatus").textContent = "تم رفع الصورة وحفظ رابطها ✓";
+          } else {
+            $("#pUploadStatus").textContent = "تعذر الرفع — يمكنك لصق رابط صورة مباشر";
+          }
+        } catch {
+          $("#pUploadStatus").textContent = "تعذر الرفع — يمكنك لصق رابط صورة مباشر";
+        }
+      });
+
+      $("#saveProductBtn").addEventListener("click", () => {
+        if (!productsRef) return showToast("تحقق من اتصال Firebase");
+        const id = $("#editProdId").value.trim();
+        const name = $("#pName").value.trim();
+        const price = Number($("#pPrice").value);
+        if (!name || !price) return showToast("اكتب اسم المنتج والسعر");
+
+        const payload = {
+          name,
+          category: $("#pCategory").value,
+          price,
+          oldPrice: Number($("#pOldPrice").value) || 0,
+          sizes: $("#pSizes").value.trim() || "M,L,XL,XXL",
+          tag: $("#pTag").value.trim(),
+          subtitle: $("#pSubtitle").value.trim(),
+          image: $("#pImageUrl").value.trim() || "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85",
+          updatedAt: Date.now()
+        };
+
+        const req = id
+          ? productsRef.child(id).update(payload)
+          : productsRef.push({ ...payload, isPinned: false, createdAt: Date.now() });
+
+        req.then(() => {
+          showToast(id ? "تم تعديل المنتج" : "تم إضافة المنتج");
+          resetProductForm();
+        });
+      });
+
+      function renderAdminProductsList() {
+        const listEl = $("#adminProductsList");
+        const entries = Object.entries(dbProducts || {});
+        if (!entries.length) {
+          listEl.innerHTML = '<p style="color:#94a3b8;font-size:13px;">لا توجد منتجات محفوظة في Firebase بعد.</p>';
+          return;
+        }
+        listEl.innerHTML = entries.map(([id, p]) => `
+          <div class="vb-admin-list-item">
+            <div>
+              <strong>${escapeHtml(p.name || "")}</strong>
+              <div style="color:#94a3b8;font-size:12px;">${money(p.price)} • ${escapeHtml(p.category || "")} ${p.isPinned ? "• مثبت" : ""}</div>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button class="vb-mini-btn" data-admin-edit="${escapeHtml(id)}">تعديل</button>
+              <button class="vb-mini-btn del" data-admin-del="${escapeHtml(id)}">حذف</button>
+            </div>
+          </div>`).join("");
+      }
+
+      $("#saveSettingsBtn").addEventListener("click", () => {
+        if (!settingsRef) return showToast("تحقق من اتصال Firebase");
+        const nextCfg = {
+          announcement: $("#sAnnouncement").value.trim() || defaultSettings.announcement,
+          announcementEn: $("#sAnnouncementEn").value.trim() || defaultSettings.announcementEn,
+          whatsappPhone: $("#sWhatsappPhone").value.trim() || defaultSettings.whatsappPhone,
+          email: $("#sEmail").value.trim() || defaultSettings.email,
+          logoUrl: $("#sLogoUrl").value.trim(),
+          hours: $("#sHours").value.trim() || defaultSettings.hours,
+          instagram: $("#sInstagram").value.trim() || defaultSettings.instagram,
+          tiktok: $("#sTiktok").value.trim() || defaultSettings.tiktok,
+          facebook: $("#sFacebook").value.trim() || defaultSettings.facebook,
+          paymentNote: $("#sPaymentNote").value.trim() || defaultSettings.paymentNote,
+          shipping: $("#sShipping").value.trim() || defaultSettings.shipping,
+          returns: $("#sReturns").value.trim() || defaultSettings.returns
+        };
+        settingsRef.set(nextCfg).then(() => {
+          applySettingsToUI(nextCfg);
+          showToast("تم حفظ إعدادات البراند");
+        });
+      });
+
+      $("#shippingInfoLink").addEventListener("click", e => {
+        e.preventDefault();
+        showToast(storeSettings.shipping);
+      });
+      $("#returnsInfoLink").addEventListener("click", e => {
+        e.preventDefault();
+        showToast(storeSettings.returns);
+      });
+
+      $("#backTop").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+      window.addEventListener("scroll", () => $("#backTop").classList.toggle("visible", window.scrollY > 500));
+
+      applySettingsToUI(defaultSettings);
+      updateCart();
+      updateFavorites();
+      observeCards();
     })();
   </script>
 </body>
